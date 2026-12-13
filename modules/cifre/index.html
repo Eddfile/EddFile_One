@@ -22,6 +22,12 @@ a{color:#176b9e;text-decoration:none}a:hover{text-decoration:underline}.wrap{max
 .footer{margin:26px 0 0;color:#627e92;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.smallprint{background:#fff;border:1px dashed #b8d7e9;border-radius:15px;padding:14px 16px;font-size:12px;color:#55718a;margin-top:18px}.smallprint strong{color:#204d6b}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.heroNote{justify-self:start;max-width:none}.layout2{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.wrap{padding:14px 13px 40px}.top{align-items:flex-start}.topright{justify-content:flex-end}.brand h1{font-size:17px}.hero{padding:22px 19px}.grid4{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:12px;min-height:118px}.metric .value{font-size:19px}.donutbox{grid-template-columns:1fr}.party-panel .donutbox{grid-template-columns:1fr}.legend{grid-template-columns:1fr}.sources{grid-template-columns:1fr 1fr}.sectionhead{align-items:start;flex-direction:column}.tiles{gap:8px}.tile{padding:12px}.party{grid-template-columns:34px 1fr auto}}
+
+/* Repartizarea banilor către administrațiile locale */
+.local-intro{max-width:900px}.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.local-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 5px 16px rgba(34,91,130,.045);min-width:0}.local-panel h3{margin:0;font-size:16px}.local-panel .muted{font-size:11px;color:var(--muted);margin:4px 0 0}.local-donutbox{display:grid;grid-template-columns:175px minmax(0,1fr);gap:17px;align-items:center;margin-top:16px}.local-donut{width:168px;height:168px;border-radius:50%;position:relative;margin:auto;background:#e9f2f8}.local-donut:after{content:"";position:absolute;inset:30px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px #e6f0f6}.local-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}.local-center strong{font-size:18px;letter-spacing:-.6px}.local-center span{font-size:10px;color:var(--muted)}.local-center em{font-size:10px;color:var(--muted);font-style:normal}.local-legend{display:grid;gap:7px}.local-row{display:grid;grid-template-columns:29px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11px}.local-mark{height:28px;width:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:900}.local-row strong{display:block;font-size:11px}.local-row small{display:block;color:var(--muted);font-size:10px}.local-value{text-align:right;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.local-value small{font-weight:600}.local-summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 12px;border-radius:12px;background:#f0f8fd;border:1px solid #d8ebf6;margin-top:14px;font-size:11px;color:#496b84}.county-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0 10px}.county-search{min-width:0;flex:1;padding:10px 12px;border:1px solid #c9e2f2;border-radius:10px;font:inherit;font-size:12px;color:var(--ink)}.county-toggle{border:1px solid #c9e2f2;border-radius:10px;background:#f2f8fc;padding:9px 12px;color:#245a7c;font-weight:750;font-size:11px;cursor:pointer}.county-list{display:grid;gap:8px;margin-top:12px}.county-item{display:grid;grid-template-columns: minmax(95px,125px) minmax(60px,1fr) minmax(112px,auto);gap:9px;align-items:center;font-size:11px}.county-name{font-weight:750}.county-track{height:9px;background:#eaf2f7;border-radius:99px;overflow:hidden}.county-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#17618a,#24a6a0)}.county-amount{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}.county-amount small{display:block;font-size:9px;color:var(--muted);font-weight:600}.county-note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:12px}.local-source{font-size:10px;font-weight:750;display:inline-block;margin-top:10px}
+@media(max-width:900px){.local-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.local-donutbox{grid-template-columns:1fr}.local-legend{gap:9px}.county-item{grid-template-columns:85px minmax(35px,1fr) 100px;gap:6px;font-size:10px}.county-amount{font-size:10px}.county-search{width:100%;flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -121,6 +127,26 @@ a{color:#176b9e;text-decoration:none}a:hover{text-decoration:underline}.wrap{max
     <div class="refresh" id="fxRefresh">Ultima valoare disponibilă verificată: vineri, 11 decembrie 2026. Sursa: <a href="https://www.bnr.ro/" target="_blank" rel="noopener">BNR</a>. Pagina verifică periodic dacă există un curs mai nou.</div>
   </section>
 
+
+  <div class="sectionhead" id="localBudgets"><div class="local-intro"><h2>Cum se împart banii către administrațiile locale</h2><p>Două exemple oficiale din bugetul pe 2026: cota din impozitul pe venit repartizată Bucureștiului și sectoarelor, respectiv fondurile pentru drumuri județene și comunale.</p></div><span class="tiny">Sume aprobate / estimate pentru 2026</span></div>
+  <section class="local-grid">
+    <article class="local-panel">
+      <div class="panelhead"><div><h3>București: PMB și sectoarele 1–6</h3><p class="muted">Cum se împarte cota de 85% din impozitul pe venit estimat pentru aprilie–decembrie 2026.</p></div><span class="tag">HCGMB 102/2026</span></div>
+      <div class="local-donutbox"><div class="local-donut" id="localBuchDonut"><div class="local-center"><strong>7,94 mld.</strong><span>lei în total</span><em id="localBuchEur">≈ — EUR</em></div></div><div class="local-legend" id="localBuchLegend"></div></div>
+      <div class="local-summary"><strong>Total: 7.941.246.240 lei</strong><span id="localBuchTotalEur">≈ — EUR</span></div>
+      <p class="county-note">Important: acestea sunt sume estimate repartizate din impozitul pe venit pentru perioada aprilie–decembrie, nu bugetele totale ale PMB și sectoarelor și nici plăți efectiv încasate.</p>
+      <a class="local-source" href="https://doc.pmb.ro/monitorul_oficial/2026/3_1/HCGMB_102.pdf" target="_blank" rel="noopener">Sursa oficială: HCGMB nr. 102/02.04.2026 (PDF) ↗</a>
+    </article>
+    <article class="local-panel">
+      <div class="panelhead"><div><h3>Județele: bani pentru drumuri</h3><p class="muted">Repartizarea pe toate cele 41 de județe, conform anexei nr. 6 la Legea bugetului de stat pe 2026.</p></div><span class="tag">41 județe</span></div>
+      <div class="local-summary"><strong>Total național: 880.000.000 lei</strong><span id="countyTotalEur">≈ — EUR</span></div>
+      <div class="county-controls"><input class="county-search" id="countySearch" type="search" placeholder="Caută un județ…" aria-label="Caută un județ"><button class="county-toggle" id="countyToggle" type="button">Arată toate cele 41</button></div>
+      <div class="county-list" id="countyList" aria-live="polite"></div>
+      <p class="county-note">Acest grafic arată exclusiv sumele defalcate din TVA pentru drumuri județene și comunale. Nu reprezintă totalul tuturor transferurilor de la stat către județe. Consiliile județene repartizează mai departe fondurile către unitățile administrativ-teritoriale în funcție de lungimea și starea drumurilor.</p>
+      <a class="local-source" href="https://legislatie.just.ro/Public/DetaliiDocument/310779" target="_blank" rel="noopener">Sursa: Legea nr. 43/2026, anexa nr. 6 ↗</a>
+    </article>
+  </section>
+
   <div class="sectionhead"><div><h2>Toți banii într-un singur loc</h2><p>Deschide instituțiile care publică datele și verifică perioadele de raportare.</p></div></div>
   <section class="tiles">
     <a class="tile" href="https://mfinante.gov.ro/" target="_blank" rel="noopener"><div class="tileicon">🏛️</div><strong>Bugetul statului</strong><span>Venituri, cheltuieli, taxe, deficit</span></a>
@@ -193,6 +219,63 @@ function renderPartyAmounts(eurRate=5.3496){
  const centerEuro=document.querySelector('#partyDonut .donutcenter em');
  if(centerEuro)centerEuro.textContent='≈ '+fmt(total/eurRate)+' EUR';
 }
+
+const localBucharest = [
+ {name:'PMB',amount:3613561270,short:'PMB',color:'#145b85'},
+ {name:'Sectorul 1',amount:532948970,short:'S1',color:'#2d8ab8'},
+ {name:'Sectorul 2',amount:691676000,short:'S2',color:'#27a39b'},
+ {name:'Sectorul 3',amount:873273000,short:'S3',color:'#4c9b63'},
+ {name:'Sectorul 4',amount:776797000,short:'S4',color:'#8a76bd'},
+ {name:'Sectorul 5',amount:646255000,short:'S5',color:'#d28a3d'},
+ {name:'Sectorul 6',amount:806735000,short:'S6',color:'#c65d72'}
+];
+const countyRoadFunds = [
+ ['Alba',29656],['Arad',23643],['Argeș',35046],['Bacău',24036],['Bihor',29448],
+ ['Bistrița-Năsăud',15835],['Botoșani',25818],['Brașov',16819],['Brăila',13897],['Buzău',28436],
+ ['Caraș-Severin',19396],['Călărași',19678],['Cluj',26260],['Constanța',22072],['Covasna',13445],
+ ['Dâmbovița',18814],['Dolj',23526],['Galați',18983],['Giurgiu',13156],['Gorj',22293],
+ ['Harghita',19838],['Hunedoara',32786],['Ialomița',18868],['Iași',25562],['Ilfov',13062],
+ ['Maramureș',17278],['Mehedinți',17918],['Mureș',21281],['Neamț',19617],['Olt',24560],
+ ['Prahova',22945],['Satu Mare',16999],['Sălaj',19012],['Sibiu',16429],['Suceava',29995],
+ ['Teleorman',17145],['Timiș',28366],['Tulcea',15350],['Vaslui',21932],['Vâlcea',21944],['Vrancea',18856]
+].map(([name,thousandLei])=>({name,amount:thousandLei*1000}));
+let showAllCounties=false;
+function renderLocalBudgetCharts(rate=currentEurRate){
+ const total=localBucharest.reduce((sum,item)=>sum+item.amount,0);
+ let cursor=0;
+ const slices=localBucharest.map(item=>{
+  const start=cursor;cursor+=item.amount/total*100;
+  return item.color+' '+start.toFixed(4)+'% '+cursor.toFixed(4)+'%';
+ });
+ document.getElementById('localBuchDonut').style.background='conic-gradient('+slices.join(',')+')';
+ document.getElementById('localBuchEur').textContent='≈ '+fmt(total/rate)+' EUR';
+ document.getElementById('localBuchTotalEur').textContent='≈ '+fmt(total/rate)+' EUR';
+ document.getElementById('localBuchLegend').innerHTML=localBucharest.map(item=>{
+  const pct=item.amount/total*100;
+  return '<div class="local-row"><span class="local-mark" style="background:'+item.color+'">'+item.short+'</span><span><strong>'+item.name+'</strong><small>'+pct.toFixed(1).replace('.',',')+'% din total</small></span><span class="local-value">'+fmt(item.amount)+' lei<small>≈ '+fmt(item.amount/rate)+' EUR</small></span></div>';
+ }).join('');
+ const countyTotal=countyRoadFunds.reduce((sum,item)=>sum+item.amount,0);
+ document.getElementById('countyTotalEur').textContent='≈ '+fmt(countyTotal/rate)+' EUR';
+ renderCountyList(rate);
+}
+function renderCountyList(rate=currentEurRate){
+ const search=(document.getElementById('countySearch').value||'').trim().toLocaleLowerCase('ro');
+ const sorted=[...countyRoadFunds].sort((a,b)=>b.amount-a.amount);
+ const filtered=sorted.filter(item=>item.name.toLocaleLowerCase('ro').includes(search));
+ const shown=search||showAllCounties?filtered:filtered.slice(0,10);
+ const max=sorted[0].amount;
+ document.getElementById('countyList').innerHTML=shown.map(item=>{
+  const pct=item.amount/880000000*100;
+  return '<div class="county-item"><span class="county-name">'+item.name+'</span><span class="county-track"><span class="county-fill" style="display:block;width:'+(item.amount/max*100).toFixed(2)+'%"></span></span><span class="county-amount">'+fmt(item.amount)+' lei<small>≈ '+fmt(item.amount/rate)+' EUR · '+pct.toFixed(2).replace('.',',')+'%</small></span></div>';
+ }).join('') || '<p class="county-note">Nu am găsit județul căutat.</p>';
+ document.getElementById('countyToggle').style.display=search?'none':'inline-block';
+ document.getElementById('countyToggle').textContent=showAllCounties?'Afișează primele 10':'Arată toate cele 41';
+}
+document.getElementById('countySearch').addEventListener('input',()=>renderCountyList(currentEurRate));
+document.getElementById('countyToggle').addEventListener('click',()=>{
+ showAllCounties=!showAllCounties;renderCountyList(currentEurRate);
+});
+
 function clock(){document.getElementById('clock').textContent = new Intl.DateTimeFormat('ro-RO',{dateStyle:'medium',timeStyle:'medium'}).format(new Date());}
 clock(); setInterval(clock,1000);
 const latestPublishedFx = {date:'11.12.2026', EUR:5.3496, USD:4.9396};
@@ -204,6 +287,7 @@ function applyEurRate(rate){
   el.textContent=`(≈ ${fmt(lei/rate)} EUR)`;
  });
  renderPartyAmounts(rate);
+ renderLocalBudgetCharts(rate);
 }
 function showFallbackFx(){
  document.getElementById('eur').textContent=fmt4(latestPublishedFx.EUR)+' lei';
@@ -244,6 +328,7 @@ async function loadFx(){
  }
 }
 showFallbackFx();
+renderLocalBudgetCharts(currentEurRate);
 loadFx(); setInterval(loadFx,15*60*1000);
 </script>
 </body>
