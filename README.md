@@ -1,6 +1,6 @@
 # EDDFILE ONE
 
-EDDFILE ONE reunește într-un singur punct de intrare cele opt aplicații Eddfile. Interfața principală oferă navigare comună, iar fiecare proiect este păstrat ca modul separat în directorul `modules/`.
+EDDFILE ONE reunește într-un singur punct de intrare cele nouă aplicații Eddfile. Interfața principală oferă navigare comună, iar fiecare proiect este păstrat ca modul separat în directorul `modules/`.
 
 ## Aplicații incluse
 
@@ -14,6 +14,7 @@ EDDFILE ONE reunește într-un singur punct de intrare cele opt aplicații Eddfi
 | ROMÂNIA ÎN CIFRE | `modules/cifre/` |
 | FILME | `modules/filme/` |
 | TOALETE | `modules/toalete/` |
+| RECICLARE | `modules/reciclare/` |
 
 ## Publicare pe GitHub Pages
 
@@ -50,4 +51,5 @@ modules/
   cifre/index.html
   filme/index.html
   toalete/index.html
+  reciclare/index.html
 ```

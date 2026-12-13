@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151b">
+<meta name="description" content="Ghid practic de reciclare, sortare selectivă, SGR și identificarea obiectelor cu camera.">
+<title>RECICLARE – Ghid practic</title>
+<style>
+
+:root{--bg:#0e1319;--panel:#171f28;--panel2:#202b36;--line:#2c3946;--text:#edf4f6;--muted:#9aabb7;--teal:#53d4c7;--green:#32b879;--orange:#f2a65a;--red:#ed7777;--blue:#6cb8ec;--shadow:0 12px 36px #0007}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{height:100%;display:flex;flex-direction:column}
+.topbar{height:68px;flex:0 0 68px;display:flex;align-items:center;gap:18px;padding:0 20px;background:#111820;border-bottom:1px solid var(--line);z-index:500}
+.brand{display:flex;align-items:center;gap:11px;min-width:225px}
+.brandmark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#173b3d,#1b6d68);display:grid;place-items:center;font-size:21px;box-shadow:inset 0 0 0 1px #54d4c755}
+.brandname{font-weight:850;font-size:18px;letter-spacing:1.5px}
+.brandname span{color:var(--teal)}
+.brandtag{font-size:10px;color:var(--muted);letter-spacing:1.3px;margin-top:2px}
+.btn{border:1px solid #3a4b57;background:#1a2630;color:#e7f2f4;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:650;transition:.15s}
+.btn:hover{border-color:var(--teal);filter:brightness(1.1)}
+.btn.primary{background:#145b57;border-color:#207a73;color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.recycle-page{display:block;flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse at 10% 0%,rgba(83,212,199,.09),transparent 30%),var(--bg);padding:26px 18px 48px}
+.recycle-shell{max-width:1120px;margin:0 auto}
+.recycle-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:2px 0 20px}
+.recycle-kicker{font-size:10px;font-weight:850;letter-spacing:1.6px;color:var(--teal)}
+.recycle-hero h1{font-size:clamp(25px,4vw,36px);line-height:1.08;margin:7px 0 9px;letter-spacing:-.7px}
+.recycle-hero p{max-width:700px;color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.recycle-tip{border:1px solid #2d5550;background:#112722;color:#b8e9de;padding:12px 14px;border-radius:12px;max-width:290px;font-size:11px;line-height:1.5}
+.scan-card{border:1px solid #31534f;background:linear-gradient(135deg,#142c2b,#18252b 72%);border-radius:16px;padding:18px;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:18px;align-items:center;box-shadow:var(--shadow)}
+.scan-card h2{font-size:18px;margin:0 0 6px}.scan-card p{color:#b4c6c8;font-size:11px;line-height:1.55;margin:0 0 13px}.scan-actions{display:flex;flex-wrap:wrap;gap:8px}.scan-actions .btn{font-size:11px}.scan-visual{border:1px dashed #52736d;background:#0d1a1b;border-radius:12px;min-height:125px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;color:#8fb9b1;font-size:11px;line-height:1.5}.scan-visual strong{display:block;font-size:25px;margin-bottom:5px;color:var(--teal)}
+.recycle-search{display:flex;gap:8px;margin:16px 0 12px}.recycle-search input{flex:1;min-width:0;background:#101820;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px 13px;font-size:12px;outline:none}.recycle-search input:focus{border-color:var(--teal)}
+.recycle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.recycle-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
+.recycle-card[hidden]{display:none}
+.recycle-card h3{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 9px}.recycle-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#1f3a38;font-size:18px;flex:0 0 32px}
+.recycle-card p,.recycle-card li{font-size:11px;line-height:1.55;color:#c1cdd1}.recycle-card p{margin:0 0 8px}.recycle-card ul{margin:0;padding-left:17px}.recycle-card .dont{color:#ffb1a7}.recycle-card .good{color:#9fe0c0}.recycle-card .small-note{font-size:10px;color:var(--muted);margin-top:8px}
+.sgr-card{grid-column:span 2;border-color:#67502e;background:linear-gradient(135deg,#2c2417,#1b2025)}.sgr-card .recycle-icon{background:#5b411f}.sgr-card h3{color:#ffd18b}
+.recycle-footnote{font-size:10px;color:var(--muted);line-height:1.55;margin:14px 2px 0}
+.recycle-sources{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.recycle-sources a{color:#86ded5;font-size:10px;text-decoration:none}.recycle-sources a:hover{text-decoration:underline}
+.scan-dialog{width:min(720px,calc(100% - 22px));max-height:92vh;padding:0;background:#17212a;color:var(--text);border:1px solid #43515a;border-radius:15px;box-shadow:var(--shadow)}.scan-dialog::backdrop{background:#000b}.scan-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}.scan-head strong{font-size:13px;letter-spacing:.5px}.scan-head button{border:0;background:transparent;color:var(--text);font-size:22px}.scan-body{padding:15px;overflow:auto;max-height:78vh}.camera-stage{background:#081116;border:1px solid #35454e;border-radius:12px;overflow:hidden;min-height:190px;display:grid;place-items:center;position:relative}.camera-stage video,.camera-stage img{width:100%;max-height:390px;object-fit:contain;display:block}.camera-placeholder{padding:36px 15px;text-align:center;color:#91a5af;font-size:11px;line-height:1.5}.camera-controls{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.scan-status{font-size:10px;color:var(--muted);line-height:1.5;margin:6px 0}.scan-result{display:none;background:#101a20;border:1px solid #37564f;border-radius:12px;padding:13px;margin-top:12px}.scan-result.show{display:block}.scan-result h3{font-size:14px;margin:0 0 5px;color:#9be2d7}.scan-result p{font-size:11px;color:#d0dcdf;line-height:1.55;margin:5px 0}.scan-predictions{font-size:10px;color:#9aabb7;line-height:1.5}.scan-destination{font-size:12px;color:#a6e6c6;font-weight:800;margin-top:8px}.scan-choice{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.scan-choice .btn{font-size:10px}.scan-caution{font-size:10px;color:#f0c58c;line-height:1.5;margin-top:9px}.scan-manual{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.scan-manual label{font-size:10px;color:var(--muted)}.scan-manual select{background:#101820;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px;font-size:11px}
+@media(max-width:850px){.recycle-page{padding:18px 12px 36px}.recycle-hero{display:block}.recycle-tip{max-width:none;margin-top:12px}.scan-card{grid-template-columns:1fr;padding:14px}.scan-visual{min-height:90px}.recycle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgr-card{grid-column:span 2}}
+@media(max-width:520px){.recycle-grid{grid-template-columns:1fr}.sgr-card{grid-column:auto}.recycle-card{padding:13px}.scan-actions .btn{flex:1}.recycle-hero h1{font-size:27px}}
+
+
+
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="brandmark">♻️</div><div><div class="brandname">RECICLARE<span>.EDDFILE ONE</span></div><div class="brandtag">GHID PRACTIC · SORTARE · SGR · SCANARE</div></div></div>
+ </header>
+ <main class="recycle-page" id="recyclePage" aria-label="Ghid de reciclare">
+  <div class="recycle-shell">
+   <div class="recycle-hero">
+    <div><div class="recycle-kicker">GHID PRACTIC · BUCUREȘTI</div><h1>Cum reciclăm corect?</h1><p>Află în ce categorie intră un ambalaj, ce trebuie pregătit înainte de aruncare și scanează un obiect cu camera telefonului pentru o recomandare orientativă.</p></div>
+    <div class="recycle-tip"><strong>Regula de bază</strong><br>Golește ambalajele și păstrează-le cât mai curate. Urmează întotdeauna instrucțiunile operatorului de salubritate și etichetele de pe containere.</div>
+   </div>
+   <section class="scan-card">
+    <div><div class="recycle-kicker">IDENTIFICARE CU CAMERA</div><h2>Nu știi unde se aruncă?</h2><p>Fotografiază produsul. Modelul vizual din browser încearcă să recunoască obiectul și îți propune categoria potrivită. Confirmă materialul și verifică eticheta înainte de sortare.</p><div class="scan-actions"><button class="btn primary" id="openScannerBtn">📷 Scanează cu camera</button><button class="btn" id="uploadScannerBtn">Încarcă o fotografie</button><input id="scannerFile" type="file" accept="image/*" capture="environment" hidden></div></div>
+    <div class="scan-visual"><div><strong>♻</strong>Recunoaștere vizuală direct în browser<br><span style="color:#718c89">Fotografia nu este trimisă către un server.</span></div></div>
+   </section>
+   <div class="recycle-search"><input id="recycleSearch" type="search" placeholder="Caută un obiect: PET, cutie de pizza, borcan, baterie…"></div>
+   <section class="recycle-grid" id="recycleCards">
+    <article class="recycle-card" data-recycle-card data-terms="pet sticla plastic sticla apa suc detergent sampon folie punga doza conserva aluminiu metal galben"><h3><span class="recycle-icon">🟡</span>Plastic și metal</h3><p class="good"><strong>DA:</strong> sticle PET fără SGR, flacoane de detergent/șampon, pungi și folii acceptate local, doze și conserve goale.</p><p class="dont"><strong>NU:</strong> ambalaje cu resturi greu de curățat, recipiente cu vopsea sau substanțe periculoase, baterii și aparate electrice.</p><p class="small-note">Golește ambalajele. Clătește-le dacă au resturi, apoi urmează instrucțiunile operatorului local. PET este un tip de plastic, nu orice obiect din plastic este PET.</p></article>
+    <article class="recycle-card" data-recycle-card data-terms="hartie carton ziar revista caiet cutie ambalaj carte plic"><h3><span class="recycle-icon">🔵</span>Hârtie și carton</h3><p class="good"><strong>DA:</strong> ziare, reviste, foi, plicuri și cutii de carton curate și uscate.</p><p class="dont"><strong>NU:</strong> carton îmbibat cu grăsime sau resturi alimentare, șervețele folosite, hârtie igienică și materiale cerate ori plastifiate.</p><p class="small-note">Pliază cutiile pentru a economisi spațiu. La cutiile de pizza, separă partea curată de cea îmbibată cu grăsime.</p></article>
+    <article class="recycle-card" data-recycle-card data-terms="sticla borcan sticla vin bere borcan geam oglinda ceramica portelan pahar"><h3><span class="recycle-icon">🟢</span>Sticlă</h3><p class="good"><strong>DA:</strong> sticle și borcane de ambalaj, golite; capacele se sortează separat după material.</p><p class="dont"><strong>NU:</strong> geamuri, oglinzi, ceramică, porțelan, cristal sau vase termorezistente.</p><p class="small-note">Nu confunda sticla de ambalaj cu geamul sau vesela. Verifică dacă punctul local acceptă tipul respectiv.</p></article>
+    <article class="recycle-card" data-recycle-card data-terms="menajer rezidual deseuri murdar servetel scutec igiena praf aspirator gunoi mixt"><h3><span class="recycle-icon">⚫</span>Menajer / rezidual</h3><p><strong>Exemple:</strong> deșeuri care nu pot fi reciclate în fracțiile disponibile, obiecte de igienă folosite și ambalaje foarte murdare care nu pot fi curățate.</p><p class="dont"><strong>NU pune aici:</strong> baterii, becuri speciale, medicamente, ulei uzat, electronice sau chimicale. Acestea au fluxuri speciale.</p><p class="small-note">Regulile pot diferi între operatori și sectoare. Nu pune deșeuri periculoase în pubela reziduală.</p></article>
+    <article class="recycle-card" data-recycle-card data-terms="baterie acumulator telefon laptop electronice electrocasnice bec deee calculator cablu"><h3><span class="recycle-icon">🔋</span>Baterii și electronice</h3><p><strong>Predă separat:</strong> baterii, acumulatori, telefoane, cabluri, laptopuri, electrocasnice și becuri speciale la puncte de colectare dedicate.</p><p class="dont"><strong>NU:</strong> nu le arunca în gunoiul menajer sau în containerele obișnuite pentru ambalaje.</p><p class="small-note">Pentru obiectele mari, caută un centru sau un serviciu autorizat de preluare.</p></article>
+    <article class="recycle-card" data-recycle-card data-terms="bio biodegradabil coji legume fructe zat cafea resturi alimentare frunze"><h3><span class="recycle-icon">🟤</span>Biodeșeuri</h3><p><strong>Pot intra, unde există colectare separată:</strong> coji de fructe și legume, zaț de cafea, plicuri de ceai și resturi vegetale.</p><p class="dont"><strong>Verifică local:</strong> dacă operatorul tău colectează biodeșeuri și ce acceptă exact.</p><p class="small-note">Nu presupune că orice recipient maro este disponibil în toate zonele Bucureștiului.</p></article>
+    <article class="recycle-card sgr-card" data-recycle-card data-terms="sgr garantie returnare pet sticla doza suc apa bere 50 bani returo"><h3><span class="recycle-icon">↩️</span>Ambalaje SGR – returnează și recuperează 50 bani</h3><p>Sticlele PET, sticlele de sticlă și dozele metalice pentru băuturi de <strong>0,1–3 litri</strong> pot intra în SGR numai dacă au simbolul „Ambalaj cu garanție”.</p><p class="good"><strong>La returnare:</strong> ambalajul trebuie gol, intact, nepresat, cu eticheta și codul de bare vizibile. Du-l la un punct de returnare din magazine.</p><p class="small-note">Un PET marcat SGR nu se pune direct în pubela de plastic: se returnează pentru garanția de 50 bani. Fără simbol SGR, urmează colectarea selectivă locală.</p><div class="recycle-sources"><a href="https://returosgr.ro/" target="_blank" rel="noopener">RetuRO – informații SGR ↗</a><a href="https://production.returosgr.ro/intrebari-consumatori" target="_blank" rel="noopener">Întrebări frecvente ↗</a></div></article>
+   </section>
+   <p class="recycle-footnote">Ghid orientativ, nu înlocuiește instrucțiunile operatorului de salubritate din sectorul tău. Culorile containerelor și acceptarea unor ambalaje compozite pot varia. Surse de informare: <a href="https://mmediu.ro/domenii/mediu/deseuri/faq-si-prezentari/30-cele-mai-frecvente-intrebari-privind-gestionarea-deseurilor-si-a-siturilor-contaminate/" target="_blank" rel="noopener" style="color:#86ded5">Ministerul Mediului</a> și <a href="https://returosgr.ro/" target="_blank" rel="noopener" style="color:#86ded5">RetuRO</a>.</p>
+  </div>
+ </main>
+</div>
+<dialog class="scan-dialog" id="scannerDialog">
+ <div class="scan-head"><strong>SCANEAZĂ UN PRODUS</strong><button type="button" id="closeScannerBtn" aria-label="Închide">×</button></div>
+ <div class="scan-body">
+  <div class="camera-stage" id="cameraStage"><div class="camera-placeholder" id="cameraPlaceholder">📷<br>Pornește camera sau încarcă o fotografie a obiectului.</div><video id="cameraVideo" autoplay playsinline muted hidden></video><img id="scanPreview" alt="Fotografia produsului" hidden></div>
+  <div class="camera-controls"><button class="btn primary" id="startCameraBtn">Pornește camera</button><button class="btn" id="captureScanBtn" disabled>Fotografiază și analizează</button><button class="btn" id="stopCameraBtn" disabled>Oprește camera</button></div>
+  <div class="scan-status" id="scanStatus">Modelul vizual se încarcă doar când inițiezi prima analiză. Este necesară conexiune la internet pentru descărcarea modelului și permisiunea camerei.</div>
+  <canvas id="scanCanvas" hidden></canvas>
+  <div class="scan-result" id="scanResult" aria-live="polite"></div>
+  <div class="scan-manual"><label for="manualWasteType">Sau alege categoria manual:</label><select id="manualWasteType"><option value="">Selectează categoria</option><option value="pet">PET / plastic</option><option value="metal">Metal / doze</option><option value="paper">Hârtie / carton</option><option value="glass">Sticlă</option><option value="residual">Menajer / rezidual</option><option value="electronics">Baterii / electronice</option><option value="bio">Biodeșeuri</option></select><button class="btn" id="manualWasteBtn">Arată recomandarea</button></div>
+  <p class="scan-caution">Limită importantă: recunoașterea vizuală estimează obiectul, nu poate confirma singură materialul PET, simbolul SGR, contaminarea sau regulile operatorului local. Verifică marcajul de pe ambalaj și confirmă categoria înainte să îl arunci. Imaginea este analizată local în browser și nu este încărcată de aplicație pe un server.</p>
+ </div>
+</dialog>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('recycleSearch').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLocaleLowerCase('ro');
+ document.querySelectorAll('[data-recycle-card]').forEach(card=>{
+  const text=(card.innerText+' '+(card.dataset.terms||'')).toLocaleLowerCase('ro');
+  card.hidden=!!q&&!text.includes(q);
+ });
+});
+// Scanner local: MobileNet clasifică obiectul din fotografie; materialul trebuie confirmat de utilizator.
+let cameraStream=null,visionModelPromise=null,lastScanCategory='';
+const scanner=$('scannerDialog'),video=$('cameraVideo'),preview=$('scanPreview'),canvas=$('scanCanvas');
+function scanMessage(message,error=false){$('scanStatus').textContent=message;$('scanStatus').style.color=error?'#ffaaa4':'var(--muted)';}
+function loadExternalScript(src){return new Promise((resolve,reject)=>{const existing=[...document.scripts].find(s=>s.src===src);if(existing){if(existing.dataset.loaded==='yes'){resolve();return;}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const script=document.createElement('script');script.src=src;script.async=true;script.onload=()=>{script.dataset.loaded='yes';resolve();};script.onerror=()=>reject(new Error('Nu am putut încărca biblioteca de recunoaștere.'));document.head.appendChild(script);});}
+async function getVisionModel(){if(!visionModelPromise){visionModelPromise=(async()=>{scanMessage('Se încarcă modelul vizual AI (prima utilizare poate dura puțin)…');await loadExternalScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');await loadExternalScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1');if(!window.mobilenet||!window.tf)throw new Error('Modelul vizual nu este disponibil.');await window.tf.ready();return await window.mobilenet.load({version:2,alpha:1.0});})();}return visionModelPromise;}
+function wasteInfo(category){const info={
+ pet:{title:'PET / plastic',dest:'Fracția plastic și metal — dacă ambalajul NU are simbol SGR.',detail:'Pare o sticlă sau un recipient din plastic. Verifică marcajul materialului. Dacă este ambalaj de băutură între 0,1 și 3 litri cu simbol SGR, returnează-l la magazin pentru garanția de 50 bani.',sgr:true},
+ metal:{title:'Metal / doză',dest:'Fracția plastic și metal — dacă nu este ambalaj SGR.',detail:'Pare un recipient metalic. Golește-l și verifică dacă poartă simbolul SGR. Dozele de băuturi SGR se returnează la magazin, nu se aruncă în container.',sgr:true},
+ glass:{title:'Sticlă',dest:'Fracția de sticlă pentru sticle și borcane de ambalaj.',detail:'Pare un recipient din sticlă. Sticlele și borcanele se colectează separat; geamul, oglinzile și ceramica nu sunt sticlă de ambalaj.',sgr:true},
+ paper:{title:'Hârtie / carton',dest:'Fracția hârtie și carton, dacă materialul este curat și uscat.',detail:'Pare hârtie sau carton. Nu recicla partea îmbibată cu grăsime, udă sau contaminată cu mâncare.',sgr:false},
+ residual:{title:'Menajer / rezidual',dest:'Deșeu rezidual, dacă nu există o categorie separată potrivită.',detail:'Obiectul nu a putut fi încadrat sigur într-o fracție reciclabilă. Bateriile, electronicele, medicamentele și chimicalele trebuie predate separat.',sgr:false},
+ electronics:{title:'Baterii / electronice',dest:'Punct de colectare dedicat DEEE sau baterii.',detail:'Nu pune echipamentele electrice și bateriile în pubela menajeră sau în containerele de ambalaje.',sgr:false},
+ bio:{title:'Biodeșeuri',dest:'Colectare bio, numai dacă operatorul local oferă această fracție.',detail:'Pare un rest alimentar sau vegetal. Verifică dacă zona ta are colectare separată pentru biodeșeuri.',sgr:false}
+ };return info[category]||info.residual;}
+function showWasteResult(category,predictions=[],manual=false){lastScanCategory=category;const d=wasteInfo(category);const pred=predictions.slice(0,3).map(x=>`${esc(x.className)} (${Math.round(x.probability*100)}%)`).join(' · ');const el=$('scanResult');el.innerHTML=`<h3>${manual?'Categorie selectată':'Estimarea vizuală'}: ${d.title}</h3><p>${esc(d.detail)}</p><div class="scan-destination">Unde îl pui: ${esc(d.dest)}</div>${pred?`<div class="scan-predictions">Obiecte recunoscute de model: ${pred}</div>`:''}${d.sgr?`<div class="scan-caution">Are simbolul „Ambalaj cu garanție” și este un ambalaj de băutură de 0,1–3 L?</div><div class="scan-choice"><button class="btn primary" data-sgr-answer="yes">Da – este SGR</button><button class="btn" data-sgr-answer="no">Nu / nu are simbol</button></div><div id="sgrAnswer" class="scan-status"></div>`:''}<div class="scan-caution">Confirmă materialul de pe etichetă. Modelul poate confunda ambalajele și nu verifică simbolurile sau compoziția.</div>`;el.classList.add('show');el.querySelectorAll('[data-sgr-answer]').forEach(b=>b.addEventListener('click',()=>{const out=el.querySelector('#sgrAnswer');if(b.dataset.sgrAnswer==='yes'){out.innerHTML='Returnează ambalajul la un comerciant/punct SGR. Trebuie să fie gol, intact, nepresat și cu eticheta/codul de bare vizibile. Garanția este 0,50 lei.';}else{out.textContent=d.dest;}}));}
+function inferWasteCategory(predictions){const labels=predictions.map(p=>String(p.className||'').toLowerCase());const has=words=>labels.some(label=>words.some(w=>label.includes(w)));
+ if(has(['cellular telephone','laptop','computer keyboard','computer mouse','remote control','monitor','television','printer','modem','hard disk','vacuum cleaner','electric fan','microwave']))return'electronics';
+ if(has(['tin can','pop can','beer can','can opener','soup can','metal container']))return'metal';
+ if(has(['water bottle','pop bottle','plastic bottle','soda bottle','water jug','pill bottle']))return'pet';
+ if(has(['wine bottle','beer bottle','beer glass','mason jar','jar','goblet']))return'glass';
+ if(has(['carton','cardboard','envelope','newspaper','comic book','book jacket','notebook']))return'paper';
+ if(has(['banana','orange','lemon','broccoli','cauliflower','apple','pear','pineapple']))return'bio';
+ if(has(['bottle']))return'pet';
+ return'residual';
+}
+async function analyzeImage(source){$('scanResult').classList.remove('show');try{const model=await getVisionModel();scanMessage('Analizez fotografia…');const predictions=await model.classify(source,3);const category=inferWasteCategory(predictions);showWasteResult(category,predictions,false);scanMessage('Analiza s-a încheiat. Recomandarea este orientativă; verifică materialul și simbolurile.');}catch(e){scanMessage(`${e.message||'Analiza nu a reușit.'} Poți alege categoria manual.`,true);$('scanResult').classList.remove('show');}}
+async function startCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera nu este disponibilă. Deschide site-ul prin HTTPS și încearcă încărcarea unei fotografii.');cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=cameraStream;video.hidden=false;preview.hidden=true;$('cameraPlaceholder').hidden=true;await video.play();$('captureScanBtn').disabled=false;$('stopCameraBtn').disabled=false;scanMessage('Camera este pornită. Încadrează un singur obiect și apasă „Fotografiază și analizează”.');}catch(e){scanMessage(e.name==='NotAllowedError'?'Accesul la cameră a fost refuzat. Permite accesul în setările browserului.':(e.message||'Nu am putut porni camera.'),true);}}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}video.pause();video.srcObject=null;video.hidden=true;$('captureScanBtn').disabled=true;$('stopCameraBtn').disabled=true;if(preview.hidden)$('cameraPlaceholder').hidden=false;}
+function captureAndAnalyze(){if(!video.videoWidth){scanMessage('Camera nu transmite încă imagine. Încearcă din nou.',true);return;}const width=Math.min(video.videoWidth,900),height=Math.round(video.videoHeight*(width/video.videoWidth));canvas.width=width;canvas.height=height;canvas.getContext('2d').drawImage(video,0,0,width,height);preview.src=canvas.toDataURL('image/jpeg',.88);preview.hidden=false;video.hidden=true;stopCamera();analyzeImage(canvas);}
+$('openScannerBtn').addEventListener('click',()=>{scanner.showModal();});
+$('closeScannerBtn').addEventListener('click',()=>{stopCamera();scanner.close();});
+$('startCameraBtn').addEventListener('click',startCamera);
+$('captureScanBtn').addEventListener('click',captureAndAnalyze);
+$('stopCameraBtn').addEventListener('click',stopCamera);
+$('uploadScannerBtn').addEventListener('click',()=>$('scannerFile').click());
+$('scannerFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;const url=URL.createObjectURL(file);preview.onload=()=>{preview.hidden=false;video.hidden=true;$('cameraPlaceholder').hidden=true;analyzeImage(preview).finally(()=>URL.revokeObjectURL(url));};preview.src=url;scanner.showModal();e.target.value='';});
+$('manualWasteBtn').addEventListener('click',()=>{const value=$('manualWasteType').value;if(!value){scanMessage('Alege mai întâi o categorie.',true);return;}showWasteResult(value,[],true);});
+scanner.addEventListener('close',stopCamera);
+})();
+</script>
+</body>
+</html>
