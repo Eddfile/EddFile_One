@@ -42,6 +42,7 @@ index.html
 modules/
   administra/index.html
   trending/index.html
+  trending/versiunea-2.html
   trafic/index.html
   aeya/index.html
   jobpilot/index.html
