@@ -146,6 +146,23 @@ button,input{font:inherit}
  .official-mii{font-size:10px!important}
 }
 
+
+/* Veniturile efectiv incasate de bugetul propriu al Municipiului Bucuresti */
+.pmb-income-panel{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:center}
+.pmb-income-donut{width:205px;height:205px;border-radius:50%;position:relative;margin:auto;background:#e8f1f7}
+.pmb-income-donut:after{content:"";position:absolute;inset:34px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px #e6f0f6}
+.pmb-income-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}
+.pmb-income-center strong{font-size:21px;letter-spacing:-.7px}
+.pmb-income-center span{font-size:11px;color:var(--muted)}
+.pmb-income-list{display:grid;gap:12px}
+.pmb-income-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center}
+.pmb-income-name{font-size:12px;font-weight:750;line-height:1.35}
+.pmb-income-amount{text-align:right;font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pmb-income-amount small{display:block;color:var(--muted);font-size:10px;font-weight:600}
+.pmb-income-track{grid-column:1/-1;height:9px;border-radius:99px;background:#edf3f7;overflow:hidden}
+.pmb-income-fill{height:100%;display:block;border-radius:99px}
+@media(max-width:640px){.pmb-income-panel{grid-template-columns:1fr;gap:16px}.pmb-income-donut{width:174px;height:174px}.pmb-income-donut:after{inset:30px}.pmb-income-name{font-size:13px}.pmb-income-amount{font-size:12px}.pmb-income-item{gap:5px 8px}}
+
 </style>
 </head>
 <body>
@@ -272,6 +289,20 @@ button,input{font:inherit}
     </article>
   </section>
 
+  
+  <div class="sectionhead" id="pmbIncome"><div><h2>De unde vin banii PMB?</h2><p>Încasări efective în anul 2025, nu estimări de buget. Sectoarele sunt excluse.</p></div><span class="tiny">Execuție bugetară · 2025</span></div>
+  <section class="local-panel">
+    <div class="panelhead"><div><h3>Veniturile bugetului propriu al Municipiului București</h3><p class="muted">Total încasat: 5.879.237.149 lei în 2025.</p></div><span class="tag">Date realizate</span></div>
+    <div class="pmb-income-panel">
+      <div class="pmb-income-donut" id="pmbIncomeDonut" role="img" aria-label="Grafic circular cu principalele surse ale veniturilor efectiv încasate de bugetul propriu al Municipiului București în 2025">
+        <div class="pmb-income-center"><strong>5,88 mld.</strong><span>lei încasați în 2025</span></div>
+      </div>
+      <div class="pmb-income-list" id="pmbIncomeList" aria-live="polite"></div>
+    </div>
+    <div class="notice">„Cote din impozitul pe venit” reprezintă partea repartizată Bucureștiului din impozitul pe veniturile locuitorilor, nu impozitul local pe clădiri. „Alte venituri” este diferența până la total și include, între altele, subvenții, fonduri, venituri din proprietate și servicii. Amenzile sunt o categorie distinctă.</div>
+    <a class="local-source" href="https://doc.pmb.ro/legis/acteinterne/2026/48088/anexah217_26.pdf" target="_blank" rel="noopener">Sursa oficială: HCGMB nr. 217/13.05.2026 – contul de încheiere a bugetului pe 2025 (PDF) ↗</a>
+  </section>
+
   <div class="sectionhead"><div><h2>Toți banii într-un singur loc</h2><p>Deschide instituțiile care publică datele și verifică perioadele de raportare.</p></div></div>
   <section class="tiles">
     <a class="tile" href="https://mfinante.gov.ro/" target="_blank" rel="noopener"><div class="tileicon">🏛️</div><strong>Bugetul statului</strong><span>Venituri, cheltuieli, taxe, deficit</span></a>
@@ -371,6 +402,29 @@ function fmtBillions(miiLei){
 function fmtMiiLei(n){
  return new Intl.NumberFormat('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 }
+
+const pmbIncome2025 = [
+ {name:'Cote defalcate din impozitul pe venit',amount:4546144115,color:'#145b85'},
+ {name:'Impozite și taxe pe bunuri și servicii (inclusiv TVA)',amount:128307237,color:'#27a39b'},
+ {name:'Amenzi, penalități și confiscări',amount:3588158,color:'#d28a3d'},
+ {name:'Alte venituri',amount:1201197639,color:'#8a76bd'}
+];
+function renderPmbIncome(rate=currentEurRate){
+ const total=5879237149;
+ let cursor=0;
+ const slices=pmbIncome2025.map(item=>{
+  const start=cursor;cursor+=item.amount/total*100;
+  return item.color+' '+start.toFixed(4)+'% '+cursor.toFixed(4)+'%';
+ });
+ const donut=document.getElementById('pmbIncomeDonut');
+ if(donut)donut.style.background='conic-gradient('+slices.join(',')+')';
+ const list=document.getElementById('pmbIncomeList');
+ if(list)list.innerHTML=pmbIncome2025.map(item=>{
+  const pct=item.amount/total*100;
+  return '<div class="pmb-income-item"><span class="pmb-income-name"><i class="budget-dot" style="display:inline-block;background:'+item.color+';margin-right:7px"></i>'+item.name+'</span><span class="pmb-income-amount">'+fmt(item.amount)+' lei<small>≈ '+fmt(item.amount/rate)+' EUR · '+pct.toFixed(1).replace('.',',')+'%</small></span><span class="pmb-income-track"><i class="pmb-income-fill" style="width:'+pct.toFixed(3)+'%;background:'+item.color+'"></i></span></div>';
+ }).join('');
+}
+
 function renderMinistryBudget(rate=currentEurRate){
  const totalMii=ministryBudget2026.reduce((sum,item)=>sum+item.miiLei,0);
  const totalEuro=Math.round(totalMii*1000/rate);
@@ -439,6 +493,7 @@ const latestPublishedFx = {date:'11.12.2026', EUR:5.3496, USD:4.9396};
 let currentEurRate = latestPublishedFx.EUR;
 function applyEurRate(rate){
  currentEurRate=rate;
+ renderPmbIncome(rate);
  document.querySelectorAll('[data-ron]').forEach(el=>{
   const lei=Number(el.getAttribute('data-ron'));
   el.textContent=`(≈ ${fmt(lei/rate)} EUR)`;
