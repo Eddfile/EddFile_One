@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Tablou public de bord pentru bugetul, economia și banii publici ai României." />
+<title>România în Cifre — Banii publici, pe înțelesul tuturor</title>
+<style>
+:root{--ink:#16324c;--muted:#60788e;--blue:#dff2ff;--blue2:#edf8ff;--line:#c9e2f2;--white:#fff;--navy:#0f3656;--teal:#138b88;--green:#16845b;--amber:#b77818;--red:#b44c56;--shadow:0 12px 35px rgba(31,83,120,.09)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:linear-gradient(180deg,#d9efff 0%,#eaf7ff 45%,#f5fbff 100%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:#176b9e;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1260px;margin:auto;padding:22px 24px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:6px 0 24px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#0e4268;color:#fff;font-size:23px;font-weight:900;box-shadow:var(--shadow)}.brand h1{font-size:21px;line-height:1.15;margin:0;letter-spacing:-.4px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:#41617a}.dot{width:8px;height:8px;border-radius:50%;background:#20a36f;box-shadow:0 0 0 4px #dff5e9}.hero{background:linear-gradient(115deg,#0f3b5d,#17618a);border-radius:24px;padding:27px 30px;color:white;box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#b9e5ff;font-weight:800}.hero h2{font-size:clamp(27px,4vw,43px);line-height:1.1;margin:9px 0 10px;letter-spacing:-1px}.hero p{margin:0;color:#d4eafa;max-width:670px}.heroNote{justify-self:end;max-width:310px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);padding:16px 18px;border-radius:16px;position:relative;z-index:1}.heroNote strong{display:block;font-size:14px;margin-bottom:4px}.heroNote span{font-size:12px;color:#d7edfa}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:30px 0 13px}.sectionhead h2{font-size:20px;margin:0;letter-spacing:-.4px}.sectionhead p{font-size:12px;color:var(--muted);margin:4px 0 0}.tiny{font-size:11px;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:17px;padding:16px 17px;box-shadow:0 5px 16px rgba(34,91,130,.045);min-height:130px}.metric .label{font-size:12px;color:var(--muted);font-weight:700}.metric .value{font-size:25px;font-weight:850;letter-spacing:-.7px;margin:8px 0 3px;color:#143d5d}.metric .sub{font-size:11px;color:var(--muted)}.metric .status{font-size:10px;margin-top:12px;color:#93691e;background:#fff6e2;padding:4px 8px;border-radius:99px;display:inline-block}.metric .source-link{display:block;font-size:10px;margin-top:8px;font-weight:750}.metric .source-link a{color:#176b9e}
+.layout2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:stretch}.panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 5px 16px rgba(34,91,130,.045)}.panel h3{margin:0;font-size:16px}.panelhead{display:flex;justify-content:space-between;align-items:start;gap:10px}.panelhead p{margin:4px 0 0;color:var(--muted);font-size:11px}.tag{font-size:10px;border-radius:999px;padding:5px 8px;background:#eaf5fc;color:#396680;white-space:nowrap}
+.partyrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:17px}.party-chart-title{margin-top:18px}.party-table-head{margin-top:22px}.party-panel .donutbox{max-width:760px}.party{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e8f4fb;color:#174e73;font-size:10px;font-weight:900;border:1px solid #d5e9f5}.partyname{font-size:12px;font-weight:750}.partyamount{font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;text-align:right}.party-euro{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:2px}.track{height:7px;background:#edf4f8;border-radius:9px;overflow:hidden;margin-top:5px}.fill{height:100%;border-radius:9px}.euroline{font-size:11px;color:var(--muted);margin-top:-1px;font-weight:650}.inline-eur{font-size:10px;color:var(--muted);white-space:nowrap;font-weight:650}.subdetail{font-size:11px;line-height:1.55;color:#536f84;margin-top:8px}.subdetail b{color:#244b67}.data-link{font-size:10px;font-weight:750;display:inline-block;margin-top:7px}
+.donutbox{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;margin-top:15px}.donut{width:174px;height:174px;border-radius:50%;background:conic-gradient(#14628e 0 33.2%,#3989bd 33.2% 51.3%,#67a9cf 51.3% 64.1%,#1a8b86 64.1% 83.7%,#90c9d8 83.7% 84.2%,#85a5c2 84.2% 92.7%,#c2dbe8 92.7% 93.1%,#b1cde0 93.1% 100%);position:relative;margin:auto}.donut:after{content:"";position:absolute;inset:30px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px #e6f0f6}.donutcenter{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1}.donutcenter strong{font-size:20px;letter-spacing:-.7px}.donutcenter span{font-size:10px;color:var(--muted)}.donutcenter em{font-size:9px;color:#71869a;font-style:normal;margin-top:2px}.legend{display:grid;gap:8px}.legendrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}.legendname{display:flex;gap:7px;align-items:center}.swatch{width:9px;height:9px;border-radius:3px;flex:none}.legendrow b{font-variant-numeric:tabular-nums}
+.notice{margin-top:13px;padding:11px 13px;border-radius:12px;background:#f0f8fd;border:1px solid #d8ebf6;color:#55718a;font-size:11px}
+.fxgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.fx{padding:14px;border:1px solid #d8eaf5;background:#f7fbfe;border-radius:14px}.fxlabel{font-size:11px;color:var(--muted);font-weight:700}.fxvalue{font-size:25px;font-weight:850;margin:3px 0}.fxnote{font-size:10px;color:var(--muted)}.refresh{font-size:11px;color:var(--muted);margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;min-height:104px;transition:.15s}.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.tileicon{font-size:20px}.tile strong{display:block;font-size:13px;margin:7px 0 2px}.tile span{font-size:11px;color:var(--muted)}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.source{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.source strong{font-size:12px;display:block}.source span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.source a{font-size:10px;font-weight:700;display:inline-block;margin-top:8px}
+.footer{margin:26px 0 0;color:#627e92;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.smallprint{background:#fff;border:1px dashed #b8d7e9;border-radius:15px;padding:14px 16px;font-size:12px;color:#55718a;margin-top:18px}.smallprint strong{color:#204d6b}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.heroNote{justify-self:start;max-width:none}.layout2{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.partyrows{grid-template-columns:1fr}.wrap{padding:14px 13px 40px}.top{align-items:flex-start}.topright{justify-content:flex-end}.brand h1{font-size:17px}.hero{padding:22px 19px}.grid4{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:12px;min-height:118px}.metric .value{font-size:19px}.donutbox{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}.sources{grid-template-columns:1fr 1fr}.sectionhead{align-items:start;flex-direction:column}.tiles{gap:8px}.tile{padding:12px}.party{grid-template-columns:34px 1fr auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="brandmark">RO</div><div><h1>ROMÂNIA ÎN CIFRE</h1><p>Banii publici și economia, explicați simplu</p></div></div>
+    <div class="topright"><span class="pill"><i class="dot"></i> Pagina publică</span><span class="pill" id="clock">Se încarcă ora…</span></div>
+  </header>
+
+  <section class="hero">
+    <div><div class="eyebrow">Transparență pentru toată lumea</div><h2>Unde se duc banii României?</h2><p>Vezi cât încasează statul, cât cheltuiește, cât datorează și cum sunt împărțiți banii publici. Fiecare cifră trebuie să aibă sursă și dată.</p></div>
+    <div class="heroNote"><strong>Nu confundăm estimarea cu realitatea.</strong><span>Contoarele pot avansa între raportări, dar sunt marcate ca estimări. Valorile oficiale rămân cele publicate de instituții.</span></div>
+  </section>
+
+  <div class="sectionhead"><div><h2>România, pe scurt</h2><p>Ultimele valori oficiale disponibile. Fiecare indicator are propria perioadă de raportare.</p></div><span class="tiny">Sumele în lei au echivalent orientativ în euro, la cursul BNR afișat mai jos.</span></div>
+  <section class="grid4">
+    <article class="metric">
+      <div class="label">PIB — cât produce țara</div>
+      <div class="value">1.929,9 mld. lei</div><div class="euroline" data-ron="1929900000000">(≈ 360,76 mld. EUR)</div>
+      <div class="sub">Valoare anuală pentru 2025. În trimestrul III 2026, PIB-ul real a crescut cu 2,1% față de trimestrul II.</div>
+      <span class="status">PIB anual 2025 · creștere T3 2026</span>
+      <div class="source-link"><a href="https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-ap" target="_blank" rel="noopener">Sursa: Eurostat ↗</a></div>
+    </article>
+    <article class="metric">
+      <div class="label">Datoria publică</div>
+      <div class="value">1.230,1 mld. lei</div><div class="euroline" data-ron="1230100000000">(≈ 229,94 mld. EUR)</div>
+      <div class="sub">Datoria administrației publice: 61,1% din PIB, la 31 august 2026.</div>
+      <span class="status">Valoare la 31 august 2026</span>
+      <div class="source-link"><a href="https://tvrinfo.ro/wp-content/uploads/2026/11/Raportfinante_27112026-1.pdf" target="_blank" rel="noopener">Sursa: Raportul Ministerului Finanțelor ↗</a></div>
+    </article>
+    <article class="metric">
+      <div class="label">Deficitul bugetar</div>
+      <div class="value">81,88 mld. lei</div><div class="euroline" data-ron="81880000000">(≈ 15,31 mld. EUR)</div>
+      <div class="sub">Diferența dintre venituri și cheltuieli în primele 10 luni din 2026: 3,92% din PIB.</div>
+      <span class="status">Cumulat ianuarie–octombrie 2026</span>
+      <div class="source-link"><a href="https://tvrinfo.ro/wp-content/uploads/2026/11/Raportfinante_27112026-1.pdf" target="_blank" rel="noopener">Sursa: Ministerul Finanțelor ↗</a></div>
+    </article>
+    <article class="metric">
+      <div class="label">Cheltuielile statului</div>
+      <div class="value">678,2 mld. lei</div><div class="euroline" data-ron="678200000000">(≈ 126,78 mld. EUR)</div>
+      <div class="sub">Cheltuieli cumulate în primele 10 luni din 2026. Media calculată: 67,82 mld. lei pe lună.</div>
+      <span class="status">Cumulat ianuarie–octombrie 2026 · +5,9% față de 2025</span>
+      <div class="source-link"><a href="https://tvrinfo.ro/wp-content/uploads/2026/11/Raportfinante_27112026-1.pdf" target="_blank" rel="noopener">Sursa: Ministerul Finanțelor ↗</a></div>
+    </article>
+  </section>
+  <div class="smallprint"><strong>Cum interpretăm aceste cifre:</strong> PIB-ul este valoarea anuală publicată pentru 2025; creșterea de 2,1% este modificarea reală din trimestrul III 2026 față de trimestrul II. Datoria este un stoc la 31 august 2026. Deficitul și cheltuielile sunt valori cumulate pentru ianuarie–octombrie 2026. Media lunară a cheltuielilor este un calcul simplu (total împărțit la 10), nu o raportare lunară oficială.</div>
+
+  <div class="sectionhead"><div><h2>Curs valutar și bani publici</h2><p>Un exemplu de date care pot fi actualizate automat și o raportare publică verificabilă.</p></div></div>
+  <section class="panel party-panel">
+    <div class="panelhead"><div><h3>Subvențiile primite de partide</h3><p>Banii virați de la bugetul de stat, în luna noiembrie 2026.</p></div><span class="tag">Raportare AEP</span></div>
+    <div class="panelhead party-chart-title"><div><h3>Cum s-au împărțit subvențiile</h3><p>Grafic circular — pondere din totalul virat în noiembrie 2026.</p></div><span class="tag">Procente</span></div>
+    <div class="donutbox"><div class="donut" id="partyDonut"><div class="donutcenter"><strong>17,7 mil.</strong><span>lei în total</span><em>≈ 3.309.179 EUR</em></div></div><div class="legend" id="partyLegend"></div></div>
+    <div class="panelhead party-table-head"><div><h3>Lista partidelor și sumele primite</h3><p>Sumele sunt afișate în lei, iar dedesubt este echivalentul rotunjit în euro.</p></div></div>
+    <div class="partyrows" id="partyRows"></div>
+    <div class="notice"><strong>Total virat: 17.702.785 lei</strong> <span class="party-euro" id="partyTotalEuro">(≈ 3.309.179 EUR)</span> · date oficiale pentru noiembrie 2026. Sunt subvenții primite de la buget, nu toate cheltuielile partidelor. Culorile sunt marcaje vizuale pentru identificarea partidelor.</div>
+  </section>
+
+  <div class="sectionhead"><div><h2>Salarii, pensii, importuri și datorii</h2><p>Mai jos sunt ultimele valori găsite în rapoartele publicate. Datele au perioade diferite și se pot modifica la revizuire.</p></div></div>
+  <section class="grid4">
+    <article class="metric">
+      <div class="label">Salariul minim și mediu</div>
+      <div class="value">4.325 lei brut</div><div class="euroline" data-ron="4325">(≈ 808 EUR)</div>
+      <div class="subdetail">Salariul minim legal din 1 iulie 2026. <b>Media netă:</b> 5.755 lei <span class="inline-eur" data-ron="5755">(≈ 1.076 EUR)</span>. Media brută: 9.594 lei <span class="inline-eur" data-ron="9594">(≈ 1.793 EUR)</span>.</div>
+      <span class="status">Salariul mediu: octombrie 2026</span>
+      <a class="data-link" href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">Salariul minim: HG 146/2026 ↗</a><br>
+      <a class="data-link" href="https://www.romaniatv.net/wp-content/uploads/2026/12/cs10r26.pdf" target="_blank" rel="noopener">Salariul mediu: INS ↗</a>
+    </article>
+    <article class="metric">
+      <div class="label">Pensia minimă, medie și maximă</div>
+      <div class="value">1.281 – 120.000 lei</div><div class="euroline">Minim <span class="inline-eur" data-ron="1281">(≈ 239 EUR)</span> · maxim <span class="inline-eur" data-ron="120000">(≈ 22.432 EUR)</span></div>
+      <div class="subdetail"><b>Minim social:</b> 1.281 lei. <b>Medie:</b> 2.786 lei <span class="inline-eur" data-ron="2786">(≈ 521 EUR)</span>. <b>Maxim contributiv:</b> circa 120.000 lei. Maxim de serviciu raportat: circa 67.000 lei <span class="inline-eur" data-ron="67000">(≈ 12.524 EUR)</span>.</div>
+      <span class="status">Medie: octombrie · maxime declarate: noiembrie 2026</span>
+      <a class="data-link" href="https://agerpres.ro/economic/2026/12/13/cnpp-4-674-547-de-pensionari-la-finele-lunii-octombrie-2026-pensia-medie-a-fost-de-2-786-de-lei--1621876" target="_blank" rel="noopener">Date CNPP despre pensia medie ↗</a><br>
+      <a class="data-link" href="https://cnoppv.ro/wp-content/uploads/2026/10/Gruparea_pensionarilor_de_asigurari_sociale_de_stat_pe_niveluri_de_pensii_si_pe_categorii_septembrie_2026.pdf" target="_blank" rel="noopener">Indemnizația socială minimă: 1.281 lei ↗</a><br>
+      <a class="data-link" href="https://agerpres.ro/economic/2026/11/25/robu-cnpp-cea-mai-mare-pensie-din-sistemul-public-de-circa-120-000-de-lei-este-pe-contributivitate--1616681" target="_blank" rel="noopener">Declarația conducerii CNPP despre maxime ↗</a>
+    </article>
+    <article class="metric">
+      <div class="label">Importuri și exporturi</div>
+      <div class="value">611,25 mld. lei importuri</div><div class="euroline">(114,261 mld. EUR)</div>
+      <div class="subdetail"><b>Exporturi:</b> 454,63 mld. lei (84,983 mld. EUR). <b>Diferență:</b> importurile au depășit exporturile cu 29,277 mld. EUR în primele 10 luni.</div>
+      <span class="status">Ianuarie–octombrie 2026 · INS</span>
+      <a class="data-link" href="https://agerpres.ro/economic/2026/12/10/ins-deficitul-comercial-a-crescut-cu-5-6-la-29-2-miliarde-de-euro-in-primele-10-luni--1620984" target="_blank" rel="noopener">Raportarea INS despre comerț ↗</a>
+    </article>
+    <article class="metric">
+      <div class="label">Aurul României</div>
+      <div class="value">103,6 tone</div>
+      <div class="subdetail"><b>Valoare:</b> 11,18 mld. EUR (≈ 59,81 mld. lei). <b>Rezerve valutare BNR:</b> 60,98 mld. EUR. Rezerve internaționale cu tot cu aur: 72,16 mld. EUR.</div>
+      <span class="status">Situația la 30 noiembrie 2026</span>
+      <a class="data-link" href="https://agerpres.ro/politica/2026/12/03/x--1618500" target="_blank" rel="noopener">Date comunicate de BNR ↗</a>
+    </article>
+  </section>
+
+  <section class="panel" style="margin-top:14px">
+    <div class="panelhead"><div><h3>Cursul euro și dolarului</h3><p>Ultimul curs publicat de BNR, nu tranzacții valutare în timp real.</p></div><span class="tag" id="fxStatus">Se verifică sursa…</span></div>
+    <div class="fxgrid">
+      <div class="fx"><div class="fxlabel">1 EURO (EUR)</div><div class="fxvalue" id="eur">5,3496 lei</div><div class="fxnote" id="eurDate">Curs BNR din 11.12.2026</div></div>
+      <div class="fx"><div class="fxlabel">1 DOLAR SUA (USD)</div><div class="fxvalue" id="usd">4,9396 lei</div><div class="fxnote" id="usdDate">Curs BNR din 11.12.2026</div></div>
+    </div>
+    <div class="refresh" id="fxRefresh">Ultima valoare disponibilă verificată: vineri, 11 decembrie 2026. Sursa: <a href="https://www.bnr.ro/" target="_blank" rel="noopener">BNR</a>. Pagina verifică periodic dacă există un curs mai nou.</div>
+  </section>
+
+  <div class="sectionhead"><div><h2>Toți banii într-un singur loc</h2><p>Deschide instituțiile care publică datele și verifică perioadele de raportare.</p></div></div>
+  <section class="tiles">
+    <a class="tile" href="https://mfinante.gov.ro/" target="_blank" rel="noopener"><div class="tileicon">🏛️</div><strong>Bugetul statului</strong><span>Venituri, cheltuieli, taxe, deficit</span></a>
+    <a class="tile" href="https://www.bnr.ro/" target="_blank" rel="noopener"><div class="tileicon">💶</div><strong>BNR și rezerve</strong><span>Euro, dolar, aur, rezerve valutare</span></a>
+    <a class="tile" href="https://insse.ro/" target="_blank" rel="noopener"><div class="tileicon">📈</div><strong>PIB și economie</strong><span>PIB, inflație, salarii, comerț</span></a>
+    <a class="tile" href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener"><div class="tileicon">🇪🇺</div><strong>Banii europeni</strong><span>Granturi, fonduri, plăți și proiecte</span></a>
+    <a class="tile" href="https://www.aep.ro/" target="_blank" rel="noopener"><div class="tileicon">🗳️</div><strong>Partide politice</strong><span>Subvenții, donații și cheltuieli raportate</span></a>
+    <a class="tile" href="https://www.cdep.ro/" target="_blank" rel="noopener"><div class="tileicon">🏢</div><strong>Parlament</strong><span>Bugete, indemnizații și cheltuieli</span></a>
+    <a class="tile" href="https://data.gov.ro/" target="_blank" rel="noopener"><div class="tileicon">🧾</div><strong>Date deschise</strong><span>Seturi de date de la instituții</span></a>
+    <a class="tile" href="https://www.mdlpa.ro/" target="_blank" rel="noopener"><div class="tileicon">🏙️</div><strong>Banii localităților</strong><span>Primării, consilii județene, investiții</span></a>
+  </section>
+
+  <div class="sectionhead"><div><h2>Instituții și surse</h2><p>Indicatorii completați au link către documentul sau comunicatul din care provin cifrele.</p></div></div>
+  <section class="sources">
+    <div class="source"><strong>Ministerul Finanțelor</strong><span>Buget, execuție, datorie, împrumuturi.</span><a href="https://mfinante.gov.ro/" target="_blank" rel="noopener">Deschide mfinante.gov.ro ↗</a></div>
+    <div class="source"><strong>Banca Națională a României</strong><span>Curs, rezerve valutare și aur.</span><a href="https://www.bnr.ro/" target="_blank" rel="noopener">Deschide bnr.ro ↗</a></div>
+    <div class="source"><strong>Institutul Național de Statistică</strong><span>PIB, prețuri, salarii, comerț.</span><a href="https://insse.ro/" target="_blank" rel="noopener">Deschide insse.ro ↗</a></div>
+    <div class="source"><strong>Eurostat / Comisia Europeană</strong><span>Comparații UE, datorie, PIB, fonduri.</span><a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener">Deschide Eurostat ↗</a></div>
+    <div class="source"><strong>Autoritatea Electorală Permanentă</strong><span>Subvenții și cheltuieli raportate de partide.</span><a href="https://www.aep.ro/" target="_blank" rel="noopener">Deschide AEP ↗</a></div>
+    <div class="source"><strong>Portalul național de date deschise</strong><span>Seturi de date publicate de instituții.</span><a href="https://data.gov.ro/" target="_blank" rel="noopener">Deschide data.gov.ro ↗</a></div>
+  </section>
+
+  <div class="smallprint"><strong>Cum citim pagina:</strong> „Oficial” înseamnă că suma apare într-un document sau într-un set de date al instituției. „Estimare” înseamnă un calcul între două raportări, de exemplu o medie pe zi. Nu reprezintă plăți live și nu trebuie prezentată ca soldul exact al banilor din conturile statului.</div>
+  <footer class="footer"><span>ROMÂNIA ÎN CIFRE · prototip de prezentare</span><span>Prototip · cursul BNR este verificat periodic; ceilalți indicatori folosesc ultima raportare introdusă</span></footer>
+</div>
+<script>
+const parties = [
+ {name:'PSD', initials:'PSD', amount:5873636, colors:['#dc2626']},
+ {name:'PNL', initials:'PNL', amount:3197809, colors:['#ffcc00'], textColor:'#17324d'},
+ {name:'USR', initials:'USR', amount:2269780, colors:['#2563eb','#f97316']},
+ {name:'AUR', initials:'AUR', amount:3473174, colors:['#ca8a04']},
+ {name:'PMP', initials:'PMP', amount:83100, colors:['#16a34a']},
+ {name:'SOS România', initials:'SOS', amount:1509827, colors:['#ffffff','#0039a6','#d52b1e'], textColor:'#17324d', flag:true},
+ {name:'Forța Dreptei', initials:'FD', amount:78909, colors:['#16a34a']},
+ {name:'POT', initials:'POT', amount:1216550, colors:['#7c3aed']}
+];
+const total = parties.reduce((s,p)=>s+p.amount,0);
+const fmt = n => new Intl.NumberFormat('ro-RO',{maximumFractionDigits:0}).format(Math.round(n));
+const rows = document.getElementById('partyRows');
+const legend = document.getElementById('partyLegend');
+function paletteGradient(colors, direction='90deg'){
+ if(colors.length===1) return colors[0];
+ const step=100/colors.length;
+ const stops=colors.map((color,i)=>`${color} ${i*step}% ${(i+1)*step}%`).join(',');
+ return `linear-gradient(${direction},${stops})`;
+}
+function renderPartyAmounts(eurRate=5.3496){
+ rows.innerHTML=''; legend.innerHTML='';
+ let cursor=0; const segments=[];
+ parties.forEach(p=>{
+  const pct = p.amount/total*100;
+  const colors = p.colors || ['#64748b'];
+  colors.forEach(color=>{
+   const slice=pct/colors.length;
+   const next=cursor+slice;
+   segments.push(`${color} ${cursor.toFixed(4)}% ${next.toFixed(4)}%`);
+   cursor=next;
+  });
+  const visual = p.flag ? paletteGradient(colors,'to bottom') : paletteGradient(colors);
+  const textColor = p.textColor || '#fff';
+  const row = document.createElement('div'); row.className='party';
+  row.innerHTML = `<div class="logo" title="Marcaj colorat pentru ${p.name}" style="background:${visual};color:${textColor};border-color:#d5e0e8;text-shadow:0 1px 1px rgba(255,255,255,.25)">${p.initials}</div><div><div class="partyname">${p.name}</div><div class="track"><div class="fill" style="width:${pct}%;background:${visual}"></div></div></div><div class="partyamount">${fmt(p.amount)} lei<span class="party-euro">(≈ ${fmt(p.amount/eurRate)} EUR)</span></div>`;
+  rows.appendChild(row);
+  const l = document.createElement('div'); l.className='legendrow';
+  l.innerHTML = `<span class="legendname"><i class="swatch" style="background:${visual}"></i>${p.name}</span><b>${pct.toFixed(1).replace('.',',')}%</b>`;
+  legend.appendChild(l);
+ });
+ document.getElementById('partyDonut').style.background=`conic-gradient(${segments.join(',')})`;
+ document.getElementById('partyTotalEuro').textContent=`(≈ ${fmt(total/eurRate)} EUR)`;
+ const centerEuro=document.querySelector('#partyDonut .donutcenter em');
+ if(centerEuro) centerEuro.textContent=`≈ ${fmt(total/eurRate)} EUR`;
+}
+function clock(){document.getElementById('clock').textContent = new Intl.DateTimeFormat('ro-RO',{dateStyle:'medium',timeStyle:'medium'}).format(new Date());}
+clock(); setInterval(clock,1000);
+const latestPublishedFx = {date:'11.12.2026', EUR:5.3496, USD:4.9396};
+let currentEurRate = latestPublishedFx.EUR;
+function applyEurRate(rate){
+ currentEurRate=rate;
+ document.querySelectorAll('[data-ron]').forEach(el=>{
+  const lei=Number(el.getAttribute('data-ron'));
+  el.textContent=`(≈ ${fmt(lei/rate)} EUR)`;
+ });
+ renderPartyAmounts(rate);
+}
+function showFallbackFx(){
+ document.getElementById('eur').textContent=fmt4(latestPublishedFx.EUR)+' lei';
+ document.getElementById('usd').textContent=fmt4(latestPublishedFx.USD)+' lei';
+ document.getElementById('eurDate').textContent='Curs BNR din '+latestPublishedFx.date;
+ document.getElementById('usdDate').textContent='Curs BNR din '+latestPublishedFx.date;
+ applyEurRate(latestPublishedFx.EUR);
+}
+function fmt4(n){return new Intl.NumberFormat('ro-RO',{minimumFractionDigits:4,maximumFractionDigits:4}).format(n)}
+async function readBnrXml(){
+ const response=await fetch('https://www.bnr.ro/nbrfxrates.xml',{cache:'no-store'});
+ if(!response.ok) throw new Error('BNR XML indisponibil');
+ const raw=await response.text();
+ const xml=new DOMParser().parseFromString(raw,'text/xml');
+ if(xml.querySelector('parsererror')) throw new Error('Răspuns BNR invalid');
+ const cube=[...xml.getElementsByTagName('*')].find(el=>el.hasAttribute('date'));
+ const rates=[...xml.getElementsByTagName('*')].filter(el=>el.hasAttribute('currency'));
+ const eur=rates.find(el=>el.getAttribute('currency')==='EUR');
+ const usd=rates.find(el=>el.getAttribute('currency')==='USD');
+ if(!eur||!usd) throw new Error('Lipsesc cursurile EUR/USD');
+ return {date:cube?.getAttribute('date')||latestPublishedFx.date,EUR:Number(eur.textContent),USD:Number(usd.textContent)};
+}
+async function loadFx(){
+ const status=document.getElementById('fxStatus');
+ try{
+  const data=await readBnrXml();
+  if(!Number.isFinite(data.EUR)||!Number.isFinite(data.USD)) throw new Error('Valori invalide');
+  document.getElementById('eur').textContent=fmt4(data.EUR)+' lei';
+  document.getElementById('usd').textContent=fmt4(data.USD)+' lei';
+  document.getElementById('eurDate').textContent='Curs BNR din '+data.date;
+  document.getElementById('usdDate').textContent='Curs BNR din '+data.date;
+  status.textContent='Verificat automat'; status.style.background='#e8f7ef';status.style.color='#18734f';
+  applyEurRate(data.EUR);
+  document.getElementById('fxRefresh').textContent='Verificat automat la '+new Intl.DateTimeFormat('ro-RO',{timeStyle:'medium'}).format(new Date())+'. BNR publică un curs de referință în zilele bancare, nu în fiecare secundă.';
+ }catch(e){
+  status.textContent='Ultimul curs publicat';status.style.background='#fff6e2';status.style.color='#93691e';
+  document.getElementById('fxRefresh').innerHTML='Nu s-a putut verifica dacă există un curs mai nou. Rămân afișate valorile BNR din 11.12.2026. <a href="https://www.bnr.ro/" target="_blank" rel="noopener">Verifică BNR ↗</a>. Pagina va încerca din nou la următoarea verificare.';
+ }
+}
+showFallbackFx();
+loadFx(); setInterval(loadFx,15*60*1000);
+</script>
+</body>
+</html>
