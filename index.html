@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="EDDFILE ONE — spațiul unificat pentru aplicațiile Eddfile.">
+<title>EDDFILE ONE</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#263750;--text:#edf4ff;--muted:#9aabc2;--accent:#38d6c5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+body{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+header{display:flex;align-items:center;gap:18px;padding:12px 18px;background:#0e1929;border-bottom:1px solid var(--line);min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;min-width:190px}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#36d7c6,#3878d8);display:grid;place-items:center;color:#071521;font-weight:900}.brand strong{letter-spacing:.08em;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:2px}
+nav{display:flex;gap:7px;overflow-x:auto;flex:1;scrollbar-width:thin}
+nav button,.homebtn{border:1px solid transparent;background:transparent;color:#bdcbe0;border-radius:9px;padding:9px 11px;font-size:12px;white-space:nowrap;cursor:pointer}
+nav button:hover,.homebtn:hover{background:var(--panel2);color:white}nav button.active{background:#173a45;border-color:#276c70;color:#8ff4e7}
+main{min-height:0;position:relative}#home{height:100%;overflow:auto;padding:clamp(22px,5vw,58px);background:radial-gradient(ellipse at 85% 5%,#18394a 0,transparent 35%),var(--bg)}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:700}.intro{max-width:760px;margin:12px 0 34px}.intro h1{font-size:clamp(32px,5vw,56px);line-height:1.04;margin:0 0 14px}.intro p{color:var(--muted);font-size:15px;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;max-width:1100px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#15243a,#101a2b);border-radius:15px;padding:18px;text-align:left;color:var(--text);cursor:pointer;min-height:112px;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:#3a8b8b;background:#183044}.tile b{display:block;font-size:14px;margin-bottom:8px}.tile span{color:var(--muted);font-size:12px;line-height:1.5}
+#app{display:none;width:100%;height:100%;border:0;background:#fff}footer{margin-top:28px;color:#8294ad;font-size:11px}
+@media(max-width:760px){header{display:block;padding:9px 12px}.brand{margin-bottom:8px}.brand .mark{width:30px;height:30px}.homebtn{display:none}nav button{padding:8px 10px}#home{padding:25px 17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">E</div><div><strong>EDDFILE ONE</strong><small>UN SINGUR SPAȚIU · 8 APLICAȚII</small></div></div>
+ <button class="homebtn" id="homeButton" type="button">⌂ Acasă</button>
+ <nav id="nav" aria-label="Aplicații"></nav>
+</header>
+<main>
+ <section id="home">
+  <div class="eyebrow">BUN VENIT ÎN EDDFILE ONE</div>
+  <div class="intro"><h1>Toate instrumentele tale.<br>Un singur loc.</h1><p>Alege o aplicație pentru a o deschide în spațiul comun. Fiecare modul își păstrează interfața și funcțiile originale.</p></div>
+  <div class="grid" id="tiles"></div>
+  <footer>EDDFILE ONE · Versiunea inițială de integrare · Proiectele originale rămân separate și nemodificate.</footer>
+ </section>
+ <iframe id="app" title="Aplicație EDDFILE ONE" loading="eager" allow="geolocation; camera"></iframe>
+</main>
+<script>
+const apps=[
+ {id:"administra",name:"ADMINISTRA",desc:"Vehicule, casă, plăți și mementouri."},
+ {id:"trending",name:"TRENDING-FLASH",desc:"Evenimente și știri din România și din lume."},
+ {id:"trafic",name:"ROMÂNIA ÎN TRAFIC",desc:"Hartă și informații despre trafic."},
+ {id:"aeya",name:"AEYA MANAGEMENT",desc:"Prestatori, croitorie și lucrări."},
+ {id:"jobpilot",name:"JOBPILOT ROMÂNIA",desc:"Clienți, locuri de muncă și oferte."},
+ {id:"cifre",name:"ROMÂNIA ÎN CIFRE",desc:"Indicatori economici și date publice."},
+ {id:"filme",name:"FILME",desc:"Colecția personală de filme."},
+ {id:"toalete",name:"TOALETE",desc:"Hartă și puncte de interes."}
+];
+const nav=document.getElementById("nav"),tiles=document.getElementById("tiles"),frame=document.getElementById("app"),home=document.getElementById("home");
+function openApp(id){
+ const app=apps.find(x=>x.id===id);if(!app)return;
+ frame.src="modules/"+app.id+"/index.html";
+ frame.style.display="block";home.style.display="none";
+ document.querySelectorAll("[data-id]").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
+ document.title=app.name+" · EDDFILE ONE";
+}
+function goHome(){frame.removeAttribute("src");frame.style.display="none";home.style.display="block";document.querySelectorAll("[data-id]").forEach(b=>b.classList.remove("active"));document.title="EDDFILE ONE"}
+document.getElementById("homeButton").addEventListener("click",goHome);
+for(const app of apps){
+ const n=document.createElement("button");n.type="button";n.textContent=app.name;n.dataset.id=app.id;n.addEventListener("click",()=>openApp(app.id));nav.append(n);
+ const t=document.createElement("button");t.type="button";t.className="tile";t.innerHTML="<b></b><span></span>";t.querySelector("b").textContent=app.name;t.querySelector("span").textContent=app.desc;t.addEventListener("click",()=>openApp(app.id));tiles.append(t);
+}
+</script>
+</body>
+</html>
