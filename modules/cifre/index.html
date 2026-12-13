@@ -90,7 +90,6 @@ button,input{font:inherit}
 /* Carduri comparative: partide și București, aceeași dimensiune */
 .comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .comparison-grid>.party-panel,.comparison-grid>.local-panel{height:100%;min-width:0}
-.comparison-grid>.county-panel{grid-column:1/-1}
 .comparison-grid>.party-panel{display:flex;flex-direction:column}
 .comparison-grid>.party-panel .notice{margin-top:auto}
 .comparison-grid>.local-panel:not(.county-panel){display:flex;flex-direction:column}
@@ -114,6 +113,37 @@ button,input{font:inherit}
  .comparison-grid .party-panel .legendparty>small{font-size:11px}
  .comparison-grid .party-panel .legendamount{grid-column:2;grid-row:2;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;text-align:left;font-size:12px}
  .comparison-grid .party-panel .legendamount small{display:inline;font-size:11px;margin:0}
+}
+
+
+/* Grafic comparativ pentru principalele bugete ministeriale */
+.budget-list{display:grid;gap:11px;margin-top:15px}
+.budget-item{padding:0 0 10px;border-bottom:1px solid #eaf1f6}
+.budget-item-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:start}
+.budget-name{display:flex;align-items:flex-start;gap:7px;min-width:0;font-size:11px;line-height:1.35;font-weight:800}
+.budget-dot{width:9px;height:9px;flex:0 0 9px;border-radius:3px;margin-top:3px}
+.budget-value{text-align:right;white-space:nowrap;font-size:11px;line-height:1.3;font-weight:850;font-variant-numeric:tabular-nums}
+.budget-value small{display:block;margin-top:2px;color:var(--muted);font-size:9px;font-weight:600}
+.budget-bar{height:8px;background:#edf3f7;border-radius:99px;overflow:hidden;margin-top:7px}
+.budget-fill{height:100%;display:block;border-radius:99px}
+.budget-role{font-size:10px;line-height:1.45;color:var(--muted);margin-top:4px}
+.local-buch-total{align-items:flex-start}
+.local-buch-total>span{display:block}
+.official-mii{color:#657f91!important;font-size:9px!important}
+@media(max-width:900px){
+ .comparison-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .budget-list{gap:12px}
+ .budget-item{padding-bottom:11px}
+ .budget-item-head{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .budget-name{font-size:13px;line-height:1.35}
+ .budget-value{font-size:12px;white-space:normal}
+ .budget-value small{font-size:10px}
+ .budget-role{font-size:11px;line-height:1.5}
+ .budget-bar{height:9px}
+ .local-buch-total{flex-direction:column;gap:3px}
+ .official-mii{font-size:10px!important}
 }
 
 </style>
@@ -163,7 +193,6 @@ button,input{font:inherit}
   </section>
   <div class="smallprint"><strong>Cum interpretăm aceste cifre:</strong> PIB-ul este valoarea anuală publicată pentru 2025; creșterea de 2,1% este modificarea reală din trimestrul III 2026 față de trimestrul II. Datoria este un stoc la 31 august 2026. Deficitul și cheltuielile sunt valori cumulate pentru ianuarie–octombrie 2026. Media lunară a cheltuielilor este un calcul simplu (total împărțit la 10), nu o raportare lunară oficială.</div>
 
-  <div class="sectionhead"><div><h2>Curs valutar și bani publici</h2><p>Un exemplu de date care pot fi actualizate automat și o raportare publică verificabilă.</p></div></div>
   <div class="sectionhead"><div><h2>Salarii, pensii, importuri și datorii</h2><p>Mai jos sunt ultimele valori găsite în rapoartele publicate. Datele au perioade diferite și se pot modifica la revizuire.</p></div></div>
   <section class="grid4">
     <article class="metric">
@@ -209,18 +238,17 @@ button,input{font:inherit}
   </section>
 
 
-  <div class="sectionhead" id="localBudgets"><div class="local-intro"><h2>Cum se împart banii publici</h2><p>Alăturăm două repartizări diferite: subvențiile pentru partide și cota din impozitul pe venit repartizată PMB și sectoarelor. Mai jos sunt prezentate separat fondurile pentru drumuri județene.</p></div><span class="tiny">Raportări distincte · 2026</span></div>
+  <div class="sectionhead" id="localBudgets"><div class="local-intro"><h2>Cum se împart banii publici</h2><p>Comparăm subvențiile partidelor, repartizarea către PMB și sectoare, fondurile pentru drumuri județene și alocările principalelor ministere.</p></div><span class="tiny">Raportări distincte · 2026</span></div>
   <section class="local-grid comparison-grid">
   <section class="panel party-panel">
     <div class="panelhead"><div><h3>Subvențiile primite de partide</h3><p>Banii virați de la bugetul de stat, în luna noiembrie 2026.</p></div><span class="tag">Raportare AEP</span></div>
-    <div class="panelhead party-chart-title"><div><h3>Cum s-au împărțit subvențiile</h3><p>Grafic circular — pondere din totalul virat în noiembrie 2026.</p></div><span class="tag">Procente</span></div>
     <div class="donutbox"><div class="donut" id="partyDonut"><div class="donutcenter"><strong>17,7 mil.</strong><span>lei în total</span><em>≈ 3.309.179 EUR</em></div></div><div class="legend" id="partyLegend"></div></div>
     <div class="notice"><strong>Total virat: 17.702.785 lei</strong> <span class="party-euro" id="partyTotalEuro">(≈ 3.309.179 EUR)</span> · date oficiale pentru noiembrie 2026. Sunt subvenții primite de la buget, nu toate cheltuielile partidelor. Culorile sunt marcaje vizuale pentru identificarea partidelor.</div>
   </section>
     <article class="local-panel">
       <div class="panelhead"><div><h3>București: PMB și sectoarele 1–6</h3><p class="muted">Cum se împarte cota de 85% din impozitul pe venit estimat pentru aprilie–decembrie 2026.</p></div><span class="tag">HCGMB 102/2026</span></div>
       <div class="local-donutbox"><div class="local-donut" id="localBuchDonut" role="img" aria-label="Grafic circular cu distribuția alocărilor către PMB și sectoarele Bucureștiului"><div class="local-center"><strong>7,94 mld.</strong><span>lei în total</span><em id="localBuchEur">≈ — EUR</em></div></div><div class="local-legend" id="localBuchLegend"></div></div>
-      <div class="local-summary"><strong>Total: 7.941.246.240 lei</strong><span id="localBuchTotalEur">≈ — EUR</span></div>
+      <div class="local-summary local-buch-total"><strong>Total: 7.941.246.240 lei</strong><span>În HCGMB: 7.941.246,24 mii lei</span><span id="localBuchTotalEur">≈ — EUR</span></div>
       <p class="county-note">Important: acestea sunt sume estimate repartizate din impozitul pe venit pentru perioada aprilie–decembrie, nu bugetele totale ale PMB și sectoarelor și nici plăți efectiv încasate.</p>
       <a class="local-source" href="https://doc.pmb.ro/monitorul_oficial/2026/3_1/HCGMB_102.pdf" target="_blank" rel="noopener">Sursa oficială: HCGMB nr. 102/02.04.2026 (PDF) ↗</a>
     </article>
@@ -231,6 +259,16 @@ button,input{font:inherit}
       <div class="county-list" id="countyList" aria-live="polite" aria-label="Repartizarea fondurilor pentru drumuri pe județe"></div>
       <p class="county-note">Acest grafic arată exclusiv sumele defalcate din TVA pentru drumuri județene și comunale. Nu reprezintă totalul tuturor transferurilor de la stat către județe. Consiliile județene repartizează mai departe fondurile către unitățile administrativ-teritoriale în funcție de lungimea și starea drumurilor.</p>
       <a class="local-source" href="https://legislatie.just.ro/Public/DetaliiDocument/310779" target="_blank" rel="noopener">Sursa: Legea nr. 43/2026, anexa nr. 6 ↗</a>
+    </article>
+
+    <article class="local-panel budget-panel">
+      <div class="panelhead"><div><h3>Domeniile care primesc cei mai mulți bani</h3><p class="muted">Credite bugetare pentru 2026, pe principalii ordonatori de credite.</p></div><span class="tag">7 domenii</span></div>
+      <div class="local-summary"><strong>Total pentru aceste 7 domenii: <span id="budgetSevenTotal">382,8 mld. lei</span></strong><span id="budgetSevenEuro">≈ — EUR</span></div>
+      <div class="budget-list" id="budgetMinistryList" aria-live="polite"></div>
+      <p class="county-note">Sumele sunt credite bugetare aprobate pentru 2026, nu plăți deja efectuate. Graficul folosește valorile din sinteza proiectului inițial de buget, rotunjite la 0,1 mld. lei; nu reprezintă execuția bugetară la zi.</p>
+      <p class="county-note">Comparația este orientativă: proiectul inițial estima 527,4 mld. lei cheltuieli, iar Legea nr. 43/27.03.2026 a stabilit ulterior cheltuielile bugetului de stat la 526,2913 mld. lei. Valorile pe instituții din grafic nu au fost recalculte după forma finală a legii.</p>
+      <a class="local-source" href="https://mircea-s.github.io/Buget-Romania-2026/" target="_blank" rel="noopener">Sursa setului de date: Buget România 2026 – Anexa 3 ↗</a><br>
+      <a class="local-source" href="https://legislatie.just.ro/Public/DetaliiDocument/310779" target="_blank" rel="noopener">Sursa legală: Legea bugetului de stat nr. 43/2026 ↗</a>
     </article>
   </section>
 
@@ -317,6 +355,36 @@ const localBucharest = [
  {name:'Sectorul 5',amount:646255000,short:'S5',color:'#d28a3d'},
  {name:'Sectorul 6',amount:806735000,short:'S6',color:'#c65d72'}
 ];
+
+const ministryBudget2026 = [
+ {name:'Finanțe – Acțiuni generale',miiLei:112425742,color:'#145b85',role:'Dobânzi la datoria publică, transferuri generale și contribuția României la bugetul UE.'},
+ {name:'Muncă și Protecție Socială',miiLei:91799999,color:'#2d8ab8',role:'Pensii, alocații pentru copii, indemnizații și ajutoare sociale.'},
+ {name:'Educație și Cercetare',miiLei:57382512,color:'#27a39b',role:'Finanțarea educației și cercetării, salarii, burse și școli.'},
+ {name:'Apărare Națională',miiLei:44232824,color:'#8a76bd',role:'Armata, personal, operațiuni și programe de înzestrare.'},
+ {name:'Transporturi și Infrastructură',miiLei:42014381,color:'#d28a3d',role:'Autostrăzi, căi ferate și proiecte de infrastructură.'},
+ {name:'Sănătate',miiLei:22277697,color:'#c65d72',role:'Programe naționale, spitale și atribuțiile Ministerului Sănătății; CNAS are buget separat.'},
+ {name:'Investiții și Proiecte Europene',miiLei:12627367,color:'#4c9b63',role:'Gestionarea și cofinanțarea fondurilor europene și a proiectelor PNRR.'}
+];
+function fmtBillions(miiLei){
+ return new Intl.NumberFormat('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1}).format(miiLei/1000000);
+}
+function fmtMiiLei(n){
+ return new Intl.NumberFormat('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+}
+function renderMinistryBudget(rate=currentEurRate){
+ const totalMii=ministryBudget2026.reduce((sum,item)=>sum+item.miiLei,0);
+ const totalEuro=Math.round(totalMii*1000/rate);
+ document.getElementById('budgetSevenTotal').textContent=fmtBillions(totalMii)+' mld. lei';
+ document.getElementById('budgetSevenEuro').textContent='≈ '+fmt(totalEuro)+' EUR';
+ const maximum=Math.max(...ministryBudget2026.map(item=>item.miiLei));
+ document.getElementById('budgetMinistryList').innerHTML=ministryBudget2026.map(item=>{
+  const percent=item.miiLei/527400000*100;
+  const euro=Math.round(item.miiLei*1000/rate);
+  const width=item.miiLei/maximum*100;
+  return '<div class="budget-item"><div class="budget-item-head"><span class="budget-name"><i class="budget-dot" style="background:'+item.color+'"></i>'+item.name+'</span><span class="budget-value">'+fmtBillions(item.miiLei)+' mld. lei<small>≈ '+fmt(euro)+' EUR · '+percent.toFixed(1).replace('.',',')+'% din totalul proiectat</small></span></div><div class="budget-bar" role="img" aria-label="'+item.name+': '+fmtBillions(item.miiLei)+' miliarde lei"><span class="budget-fill" style="width:'+width.toFixed(2)+'%;background:'+item.color+'"></span></div><div class="budget-role">'+item.role+'</div></div>';
+ }).join('');
+}
+
 const countyRoadFunds = [
  ['Alba',29656],['Arad',23643],['Argeș',35046],['Bacău',24036],['Bihor',29448],
  ['Bistrița-Năsăud',15835],['Botoșani',25818],['Brașov',16819],['Brăila',13897],['Buzău',28436],
@@ -340,11 +408,12 @@ function renderLocalBudgetCharts(rate=currentEurRate){
  document.getElementById('localBuchTotalEur').textContent='≈ '+fmt(total/rate)+' EUR';
  document.getElementById('localBuchLegend').innerHTML=localBucharest.map(item=>{
   const pct=item.amount/total*100;
-  return '<div class="local-row"><span class="local-mark" style="background:'+item.color+'">'+item.short+'</span><span><strong>'+item.name+'</strong><small>'+pct.toFixed(1).replace('.',',')+'% din total</small></span><span class="local-value">'+fmt(item.amount)+' lei<small>≈ '+fmt(item.amount/rate)+' EUR</small></span></div>';
+  return '<div class="local-row"><span class="local-mark" style="background:'+item.color+'">'+item.short+'</span><span><strong>'+item.name+'</strong><small>'+pct.toFixed(1).replace('.',',')+'% din total</small></span><span class="local-value">'+fmt(item.amount)+' lei<small>≈ '+fmt(item.amount/rate)+' EUR</small><small class="official-mii">În HCGMB: '+fmtMiiLei(item.amount/1000)+' mii lei</small></span></div>';
  }).join('');
  const countyTotal=countyRoadFunds.reduce((sum,item)=>sum+item.amount,0);
  document.getElementById('countyTotalEur').textContent='≈ '+fmt(countyTotal/rate)+' EUR';
  renderCountyList(rate);
+ renderMinistryBudget(rate);
 }
 function renderCountyList(rate=currentEurRate){
  const search=(document.getElementById('countySearch').value||'').trim().toLocaleLowerCase('ro');
