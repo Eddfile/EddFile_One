@@ -211,22 +211,28 @@ function normalize(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u0
 function absoluteUrl(src,base){try{return new URL(src,base).href;}catch{return '';}}
 function parseDate(text){
   const t=String(text||'');
+  const timeMatch=t.match(/\b(\d{1,2}):(\d{2})\b/);
   let m=t.match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})[^\d]{0,20}(\d{1,2}):(\d{2})/);
   if(m)return makeDate(m[3],m[2],m[1],m[4],m[5]);
   m=t.match(/(\d{1,2})[-./](\d{1,2})[-./](20\d{2})[^\d]{0,20}(\d{1,2}):(\d{2})/);
   if(m)return makeDate(m[1],m[2],m[3],m[4],m[5]);
   const monthMap={ian:1,ianuarie:1,feb:2,februarie:2,mar:3,martie:3,apr:4,aprilie:4,mai:5,iun:6,iunie:6,iul:7,iulie:7,aug:8,august:8,sep:9,sept:9,septembrie:9,oct:10,octombrie:10,nov:11,noi:11,noiembrie:11,dec:12,decembrie:12};
   const normalized=normalize(t);
-  m=normalized.match(/\b(\d{1,2})\s+(ianuarie|ian|februarie|feb|martie|mar|aprilie|apr|mai|iunie|iun|iulie|iul|august|aug|septembrie|sept|sep|octombrie|oct|noiembrie|noi|nov|decembrie|dec)(?:\s+(20\d{2}))?(?:\s+(\d{1,2}):(\d{2}))?/i);
-  if(m){let year=Number(m[3]||new Date().getFullYear());const month=monthMap[m[2]];if(!m[3]){const now=new Date(),candidate=new Date(year,month-1,Number(m[1]),12);if(candidate-now>45*86400000)year--;else if(now-candidate>320*86400000)year++;}return makeDate(m[1],month,year,m[4]||'',m[5]||'');}
+  m=normalized.match(/\b(\d{1,2})\s+(ianuarie|ian|februarie|feb|martie|mar|aprilie|apr|mai|iunie|iun|iulie|iul|august|aug|septembrie|sept|sep|octombrie|oct|noiembrie|noi|nov|decembrie|dec)(?:\s+(20\d{2}))?/i);
+  if(m){let year=Number(m[3]||new Date().getFullYear());const month=monthMap[m[2]];if(!m[3]){const now=new Date(),candidate=new Date(year,month-1,Number(m[1]),12);if(candidate-now>45*86400000)year--;else if(now-candidate>320*86400000)year++;}return makeDate(m[1],month,year,timeMatch?.[1]||'',timeMatch?.[2]||'');}
   m=t.match(/(\d{1,2})[-./](\d{1,2})[-./](20\d{2})/);
   if(m)return makeDate(m[1],m[2],m[3],'','');
-  const nativeDate=new Date(t);
-  if(!Number.isNaN(nativeDate.getTime()) && /(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun|GMT|UTC|[+-]\d{4})/i.test(t))return dateRecord(nativeDate);
   return {date:'Dată neafișată',sortDate:'1970-01-01T00:00:00',time:''};
 }
 function dateRecord(d){const pad=n=>String(n).padStart(2,'0');return {date:pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear(),sortDate:d.toISOString(),time:pad(d.getHours())+':'+pad(d.getMinutes())};}
-function parseFeedDate(text){const d=new Date(String(text||''));return Number.isNaN(d.getTime())?parseDate(text):dateRecord(d);}
+function parseFeedDate(text){
+  const raw=String(text||'').trim();
+  if(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),/i.test(raw)){const rfc=new Date(raw);if(!Number.isNaN(rfc.getTime()))return dateRecord(rfc);}
+  const parsed=parseDate(raw);
+  if(parsed.sortDate!=='1970-01-01T00:00:00')return parsed;
+  const nativeDate=new Date(raw);
+  return Number.isNaN(nativeDate.getTime())?parsed:dateRecord(nativeDate);
+}
 function makeDate(day,month,year,hour,minute){const dd=String(day).padStart(2,'0'),mm=String(month).padStart(2,'0'),hh=hour?String(hour).padStart(2,'0'):'',mi=minute?String(minute).padStart(2,'0'):'';return {date:`${dd}.${mm}.${year}`,sortDate:`${year}-${mm}-${dd}T${hh||'00'}:${mi||'00'}:00`,time:hour?`${hh}:${mi}`:''};}
 function extractCounty(text){const n=normalize(text);for(const c of [...COUNTIES].sort((a,b)=>normalize(b).length-normalize(a).length)){if(new RegExp(`\\b${normalize(c).replace(/ /g,'\\s+')}\\b`).test(n))return c;}return '';}
 function extractRoad(text){const m=String(text||'').match(/\b(?:DN|DJ|DC|A)\s*[- ]?\d{1,3}(?:\s*[-–]\s*\d{1,3})?\b/i);return m?m[0].replace(/\s+/g,' ').toUpperCase():'';}
