@@ -28,6 +28,64 @@ a{color:#176b9e;text-decoration:none}a:hover{text-decoration:underline}.wrap{max
 @media(max-width:900px){.local-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.local-donutbox{grid-template-columns:1fr}.local-legend{gap:9px}.county-item{grid-template-columns:85px minmax(35px,1fr) 100px;gap:6px;font-size:10px}.county-amount{font-size:10px}.county-search{width:100%;flex-basis:100%}}
 
+
+/* Accesibilitate și afișare pe mobil */
+:focus-visible{outline:3px solid #087c9b;outline-offset:3px}
+button,input{font:inherit}
+@media(max-width:640px){
+ body{overflow-x:hidden}
+ .wrap{padding:12px 12px 36px}
+ .local-panel{padding:14px;border-radius:16px}
+ .local-donutbox{grid-template-columns:1fr;gap:15px}
+ .local-donut{width:156px;height:156px}
+ .local-donut:after{inset:29px}
+ .local-center strong{font-size:19px}
+ .local-center span,.local-center em{font-size:11px}
+ .local-legend{gap:7px}
+ .local-row{grid-template-columns:30px minmax(0,1fr);gap:4px 9px;padding:8px 0;border-bottom:1px solid #edf3f7}
+ .local-mark{width:30px;height:30px;font-size:10px}
+ .local-row strong{font-size:13px}
+ .local-row> .local-value{grid-column:2;display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap;text-align:left;white-space:normal;font-size:12px;line-height:1.4}
+ .local-value small{display:inline;margin:0;font-size:11px}
+ .local-summary{align-items:flex-start;font-size:12px;line-height:1.5;padding:11px}
+ .local-panel h3{font-size:17px}
+ .local-panel .muted{font-size:12px;line-height:1.5}
+ .county-controls{display:grid;grid-template-columns:1fr;gap:8px}
+ .county-search,.county-toggle{width:100%;min-height:46px;font-size:14px;padding:11px 12px}
+ .county-list{gap:12px}
+ .county-item{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:0 0 10px;border-bottom:1px solid #edf3f7;font-size:12px}
+ .county-name{font-size:13px;overflow-wrap:anywhere}
+ .county-track{grid-column:1/-1;grid-row:2;height:9px}
+ .county-amount{grid-column:2;grid-row:1;font-size:12px}
+ .county-amount small{font-size:10px;white-space:normal}
+ .county-note{font-size:12px;line-height:1.6}
+ .local-source{font-size:12px;line-height:1.5}
+ .local-summary strong{font-size:12px}
+ .sectionhead h2{font-size:19px;line-height:1.25}
+ .sectionhead p{font-size:13px;line-height:1.5}
+ .tag{white-space:normal;text-align:center;line-height:1.3}
+ .metric .value{font-size:clamp(18px,5vw,22px);overflow-wrap:anywhere}
+ .metric .sub,.metric .subdetail{font-size:12px;line-height:1.55}
+ .notice,.smallprint{font-size:12px;line-height:1.6}
+ .tile span,.source span{font-size:12px;line-height:1.5}
+ .tile strong,.source strong{font-size:13px}
+ .footer{font-size:11px;line-height:1.5}
+ a,button,input{-webkit-tap-highlight-color:transparent}
+}
+@media(max-width:380px){
+ .wrap{padding-left:10px;padding-right:10px}
+ .top{align-items:flex-start;flex-direction:column}
+ .topright{justify-content:flex-start}
+ .grid4{grid-template-columns:1fr}
+ .tiles,.sources{grid-template-columns:1fr}
+ .local-summary{flex-direction:column;gap:3px}
+ .local-panel{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -132,7 +190,7 @@ a{color:#176b9e;text-decoration:none}a:hover{text-decoration:underline}.wrap{max
   <section class="local-grid">
     <article class="local-panel">
       <div class="panelhead"><div><h3>București: PMB și sectoarele 1–6</h3><p class="muted">Cum se împarte cota de 85% din impozitul pe venit estimat pentru aprilie–decembrie 2026.</p></div><span class="tag">HCGMB 102/2026</span></div>
-      <div class="local-donutbox"><div class="local-donut" id="localBuchDonut"><div class="local-center"><strong>7,94 mld.</strong><span>lei în total</span><em id="localBuchEur">≈ — EUR</em></div></div><div class="local-legend" id="localBuchLegend"></div></div>
+      <div class="local-donutbox"><div class="local-donut" id="localBuchDonut" role="img" aria-label="Grafic circular cu distribuția alocărilor către PMB și sectoarele Bucureștiului"><div class="local-center"><strong>7,94 mld.</strong><span>lei în total</span><em id="localBuchEur">≈ — EUR</em></div></div><div class="local-legend" id="localBuchLegend"></div></div>
       <div class="local-summary"><strong>Total: 7.941.246.240 lei</strong><span id="localBuchTotalEur">≈ — EUR</span></div>
       <p class="county-note">Important: acestea sunt sume estimate repartizate din impozitul pe venit pentru perioada aprilie–decembrie, nu bugetele totale ale PMB și sectoarelor și nici plăți efectiv încasate.</p>
       <a class="local-source" href="https://doc.pmb.ro/monitorul_oficial/2026/3_1/HCGMB_102.pdf" target="_blank" rel="noopener">Sursa oficială: HCGMB nr. 102/02.04.2026 (PDF) ↗</a>
@@ -140,8 +198,8 @@ a{color:#176b9e;text-decoration:none}a:hover{text-decoration:underline}.wrap{max
     <article class="local-panel">
       <div class="panelhead"><div><h3>Județele: bani pentru drumuri</h3><p class="muted">Repartizarea pe toate cele 41 de județe, conform anexei nr. 6 la Legea bugetului de stat pe 2026.</p></div><span class="tag">41 județe</span></div>
       <div class="local-summary"><strong>Total național: 880.000.000 lei</strong><span id="countyTotalEur">≈ — EUR</span></div>
-      <div class="county-controls"><input class="county-search" id="countySearch" type="search" placeholder="Caută un județ…" aria-label="Caută un județ"><button class="county-toggle" id="countyToggle" type="button">Arată toate cele 41</button></div>
-      <div class="county-list" id="countyList" aria-live="polite"></div>
+      <div class="county-controls"><input class="county-search" id="countySearch" type="search" autocomplete="off" placeholder="Caută un județ…" aria-label="Caută un județ"><button class="county-toggle" id="countyToggle" type="button" aria-controls="countyList">Arată toate cele 41</button></div>
+      <div class="county-list" id="countyList" aria-live="polite" aria-label="Repartizarea fondurilor pentru drumuri pe județe"></div>
       <p class="county-note">Acest grafic arată exclusiv sumele defalcate din TVA pentru drumuri județene și comunale. Nu reprezintă totalul tuturor transferurilor de la stat către județe. Consiliile județene repartizează mai departe fondurile către unitățile administrativ-teritoriale în funcție de lungimea și starea drumurilor.</p>
       <a class="local-source" href="https://legislatie.just.ro/Public/DetaliiDocument/310779" target="_blank" rel="noopener">Sursa: Legea nr. 43/2026, anexa nr. 6 ↗</a>
     </article>
